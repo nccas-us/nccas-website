@@ -1,0 +1,163 @@
+.contactContainer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-lg);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.contactInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.contactTitle {
+  color: var(--color-secondary);
+  font-size: var(--font-size-4xl);
+  margin-bottom: var(--spacing-sm);
+}
+
+.contactDescription {
+  font-size: var(--font-size-lg);
+  color: var(--color-gray-dark);
+  line-height: 1.8;
+  margin-bottom: var(--spacing-md);
+}
+
+.contactDetails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.contactItem h4 {
+  color: var(--color-primary);
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--spacing-xs);
+}
+
+.contactItem p,
+.contactItem a {
+  color: var(--color-gray-dark);
+  font-size: var(--font-size-base);
+  margin: 0;
+}
+
+.contactItem a {
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.contactItem a:hover {
+  color: var(--color-primary);
+}
+
+/* Form Styles */
+.formWrapper {
+  background-color: var(--color-white);
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.label {
+  color: var(--color-secondary);
+  font-weight: 600;
+  font-size: var(--font-size-base);
+}
+
+.required {
+  color: var(--color-primary);
+}
+
+.input,
+.textarea {
+  padding: 0.75rem;
+  border: 2px solid var(--color-gray-medium);
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-base);
+  transition: border-color var(--transition-fast);
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.inputError {
+  border-color: var(--color-primary);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 120px;
+  font-family: inherit;
+}
+
+.errorMessage {
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  margin-top: calc(var(--spacing-xs) * -0.5);
+}
+
+.submitButton {
+  width: 100%;
+  margin-top: var(--spacing-sm);
+}
+
+.successMessage {
+  padding: var(--spacing-sm);
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+  border-radius: var(--border-radius);
+  text-align: center;
+  font-weight: 500;
+}
+
+.errorMessageBox {
+  padding: var(--spacing-sm);
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  border-radius: var(--border-radius);
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Tablet and up: side-by-side layout */
+@media (min-width: 768px) {
+  .contactContainer {
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--spacing-xl);
+  }
+
+  .formWrapper {
+    padding: var(--spacing-lg);
+  }
+
+  .contactTitle {
+    font-size: var(--font-size-5xl);
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .contactContainer {
+    max-width: 1200px;
+  }
+}

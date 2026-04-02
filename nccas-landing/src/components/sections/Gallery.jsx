@@ -1,0 +1,114 @@
+import { useState } from 'react';
+import Section from '../ui/Section';
+import Modal from '../ui/Modal';
+import { galleryImages } from '../../assets/data/galleryImages';
+import styles from '../../styles/Gallery.module.css';
+
+const Gallery = () => {
+  const [selectedImageIndex, setSelectedImageIndex] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const openModal = (index) => {
+    setSelectedImageIndex(index);
+    setIsModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setSelectedImageIndex(null);
+  };
+
+  const goToPrevious = () => {
+    setSelectedImageIndex((prevIndex) =>
+      prevIndex === 0 ? galleryImages.length - 1 : prevIndex - 1
+    );
+  };
+
+  const goToNext = () => {
+    setSelectedImageIndex((prevIndex) =>
+      prevIndex === galleryImages.length - 1 ? 0 : prevIndex + 1
+    );
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'ArrowLeft') {
+      goToPrevious();
+    } else if (e.key === 'ArrowRight') {
+      goToNext();
+    }
+  };
+
+  return (
+    <Section id="gallery" background="white" size="large">
+      <div className={styles.galleryHeader}>
+        <h2 className={styles.galleryTitle}>Event Gallery</h2>
+        <p className={styles.galleryDescription}>
+          Explore moments from our community events, cultural celebrations, and gatherings
+        </p>
+      </div>
+
+      <div className={styles.galleryGrid}>
+        {galleryImages.map((image, index) => (
+          <div
+            key={image.id}
+            className={styles.galleryItem}
+            onClick={() => openModal(index)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => e.key === 'Enter' && openModal(index)}
+            aria-label={`View ${image.alt}`}
+          >
+            <img
+              src={image.src}
+              alt={image.alt}
+              className={styles.galleryImage}
+              loading="lazy"
+            />
+            <div className={styles.galleryOverlay}>
+              <p className={styles.galleryCaption}>{image.caption}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Modal for full-size image */}
+      {isModalOpen && selectedImageIndex !== null && (
+        <Modal isOpen={isModalOpen} onClose={closeModal}>
+          <div className={styles.modalImageContainer} onKeyDown={handleKeyDown}>
+            <button
+              className={styles.navButton + ' ' + styles.prevButton}
+              onClick={goToPrevious}
+              aria-label="Previous image"
+            >
+              ‹
+            </button>
+
+            <div className={styles.imageWrapper}>
+              <img
+                src={galleryImages[selectedImageIndex].src}
+                alt={galleryImages[selectedImageIndex].alt}
+                className={styles.modalImage}
+              />
+              <p className={styles.modalCaption}>
+                {galleryImages[selectedImageIndex].caption}
+              </p>
+              <p className={styles.imageCounter}>
+                {selectedImageIndex + 1} / {galleryImages.length}
+              </p>
+            </div>
+
+            <button
+              className={styles.navButton + ' ' + styles.nextButton}
+              onClick={goToNext}
+              aria-label="Next image"
+            >
+              ›
+            </button>
+          </div>
+        </Modal>
+      )}
+    </Section>
+  );
+};
+
+export default Gallery;
