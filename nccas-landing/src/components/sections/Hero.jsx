@@ -17,6 +17,12 @@ const Hero = () => {
           <p className={styles.heroTagline}>
             {ORG_INFO.tagline}
           </p>
+          <Link to="events" smooth={true} duration={500} offset={-80} className={styles.eventBanner}>
+            <span className={styles.eventBannerLabel}>🌸 Upcoming Event</span>
+            <span className={styles.eventBannerTitle}>NCCAS 2026 Spring Carnival Grand Opening</span>
+            <span className={styles.eventBannerArrow}>→</span>
+          </Link>
+
           <div className={styles.heroButtons}>
             <Link to="about" smooth={true} duration={500} offset={-80}>
               <Button variant="primary" size="large">

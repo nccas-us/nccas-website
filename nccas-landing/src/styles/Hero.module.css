@@ -66,9 +66,53 @@
 .heroTagline {
   font-size: var(--font-size-xl);
   color: var(--color-white);
-  margin-bottom: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
   opacity: 0.95;
   line-height: 1.6;
+}
+
+.eventBanner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 215, 0, 0.5);
+  border-radius: 100px;
+  padding: 10px 20px;
+  margin-bottom: var(--spacing-md);
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.eventBanner:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: var(--color-accent);
+}
+
+.eventBannerLabel {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.eventBannerTitle {
+  font-size: var(--font-size-base);
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+.eventBannerArrow {
+  color: var(--color-accent);
+  font-size: var(--font-size-lg);
+  transition: transform var(--transition-fast);
+}
+
+.eventBanner:hover .eventBannerArrow {
+  transform: translateX(4px);
 }
 
 .heroButtons {
