@@ -13,6 +13,18 @@
 
 ---
 
+## Page Sections (in order)
+
+| Section | File | Nav ID | Notes |
+|---------|------|--------|-------|
+| Hero | `sections/Hero.jsx` | `home` | Gradient banner; includes upcoming event link |
+| About | `sections/About.jsx` | `about` | 4 feature cards |
+| Events | `sections/Events.jsx` | `events` | Flyer + details, two-column desktop layout |
+| Gallery | `sections/Gallery.jsx` | `gallery` | Photo grid with lightbox modal |
+| Contact | `sections/ContactForm.jsx` | `contact` | React Hook Form + FormSpree |
+
+---
+
 ## Component API
 
 ### `<Button>`
@@ -62,10 +74,22 @@ var(--transition-fast)
 
 ---
 
+## Claude Code Hooks (`.claude/settings.json`)
+
+| Trigger | Condition | Action |
+|---------|-----------|--------|
+| PostToolUse Edit/Write | file path matches `src/**/*.js` or `src/**/*.jsx` | `npm run lint` |
+| PostToolUse Edit/Write | file path matches `package.json` | `npm run build` |
+
+Both hooks are non-blocking (`|| true`). Requires `/hooks` menu reload or session restart to activate after first install.
+
+---
+
 ## Future Enhancements
 
 - [ ] Bilingual support (English/Chinese)
-- [ ] Event calendar, news/blog, membership registration
+- [ ] Event calendar with multiple events (current Events section is single-event)
+- [ ] News/blog, membership registration
 - [ ] Donation (Stripe), admin dashboard, analytics
 
 Migration path: full features → Next.js version.

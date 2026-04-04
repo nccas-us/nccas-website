@@ -13,15 +13,19 @@ nccas-landing/
 ├── src/
 │   ├── components/
 │   │   ├── layout/         # Header, Footer, Layout
-│   │   ├── sections/       # Hero, About, Gallery, ContactForm
+│   │   ├── sections/       # Hero, About, Events, Gallery, ContactForm
 │   │   └── ui/             # Button, Section, Modal
 │   ├── styles/             # CSS Modules (one per component)
 │   ├── assets/
-│   │   ├── images/gallery/ # Event photos
+│   │   ├── images/
+│   │   │   ├── gallery/              # Event photos
+│   │   │   └── carniva 2026 flyer.jpg
 │   │   └── data/galleryImages.js
 │   ├── utils/constants.js  # Brand colors, org info, nav links
-│   ├── App.jsx
+│   ├── App.jsx             # Section order: Hero → About → Events → Gallery → Contact
 │   └── main.jsx
+├── .claude/settings.json   # Hooks: auto-lint on src JS/JSX edits, auto-build on package.json edits
+├── docs/                   # See links above
 └── public/
 ```
 

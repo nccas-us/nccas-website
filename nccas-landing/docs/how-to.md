@@ -6,9 +6,28 @@
 2. Import and add to `App.jsx`:
    ```jsx
    import Programs from './components/sections/Programs';
-   // Inside <Layout>: <Hero /><About /><Programs /><Gallery /><ContactForm />
+   // Inside <Layout>: <Hero /><About /><Events /><Programs /><Gallery /><ContactForm />
    ```
-3. If it needs a nav link, add to `NAV_LINKS` in `src/utils/constants.js`
+3. Add a nav link in `src/utils/constants.js`:
+   ```js
+   { id: 'programs', label: 'Programs' }
+   ```
+
+---
+
+## Update the Events Section
+
+Event data is inline in `src/components/sections/Events.jsx`. To update:
+
+- **Change event name/date/location**: edit the JSX in `Events.jsx` directly
+- **Swap the flyer image**: replace `src/assets/images/carniva 2026 flyer.jpg` and update the import in `Events.jsx` line 3
+- **Update highlights list**: edit the `highlights` array at the top of `Events.jsx`
+- **Add a second event**: duplicate the `<article>` block and wrap both in a container div
+
+The flyer uses `object-fit: contain` — the full image is always visible without cropping.
+
+### Hero event banner
+The upcoming event name shown on the home page is hardcoded in `src/components/sections/Hero.jsx` inside the `.eventBanner` link. Update it there when the event changes.
 
 ---
 
