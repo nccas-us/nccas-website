@@ -1,0 +1,52 @@
+# Reference
+
+## Architecture Decisions
+
+| Decision | Rationale |
+|----------|-----------|
+| Vite over CRA | Faster dev server, modern tooling |
+| CSS Modules over Tailwind | No build overhead, simpler for small project |
+| React Hook Form | Best perf, minimal re-renders, built-in validation |
+| FormSpree | No backend needed, free tier, spam protection |
+| React Scroll | Smooth scrolling without jQuery |
+| No TypeScript | Faster dev, less complexity for small project |
+
+Breakpoints: mobile-first, 768px (tablet), 1024px (desktop), 1280px (large).
+
+## How-To Recipes
+
+**Add a section**: create `src/components/sections/Name.jsx` + `src/styles/Name.module.css`, add to `App.jsx`, add nav link in `constants.js`.
+
+**Update events**: edit JSX in `Events.jsx` directly. Swap flyer by replacing image file and updating import. Hero event banner is in `Hero.jsx` `.eventBanner`.
+
+**Update gallery**: add photos to `src/assets/images/gallery/`, update `galleryImages.js`. Tip: compress first (TinyPNG), 800x600px, JPG.
+
+**Change brand colors**: edit CSS variables in `src/styles/index.css`.
+
+**Activate FormSpree**: replace `YOUR_FORM_ID` in `ContactForm.jsx:27`, uncomment fetch (lines 30-39), remove demo setTimeout (line 25).
+
+## Troubleshooting
+
+| Problem | Fix |
+|---------|-----|
+| Dev server won't start | `rm -rf node_modules package-lock.json && npm install` |
+| Images not loading | Paths must start with `/src/assets/...`; clear browser cache |
+| Flyer cropped | Check `object-fit: contain` in `Events.module.css` |
+| Form not submitting | Check FormSpree endpoint + browser console |
+| CSS not applying | Verify CSS Module import + `styles.` prefix |
+| Hooks not firing | Restart session — hooks activate if `.claude/` existed at start |
+
+## Deployment
+
+```bash
+npm run build   # produces dist/
+# Upload dist/ to Netlify (drag-drop or git integration) or Vercel
+```
+
+## Future Enhancements
+
+- Bilingual support (English/Chinese)
+- Multi-event calendar
+- News/blog, membership registration
+- Donation (Stripe), admin dashboard
+- Migration path: Next.js for full features
