@@ -102,9 +102,34 @@
   width: 100%;
 }
 
+/* Language Toggle */
+.langToggle {
+  background: none;
+  border: 2px solid var(--color-secondary);
+  color: var(--color-secondary);
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+  padding: 4px 12px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.langToggle:hover {
+  background-color: var(--color-secondary);
+  color: var(--color-white);
+}
+
+/* Mobile Actions (lang toggle + hamburger) */
+.mobileActions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
 /* Mobile Menu Button */
 .mobileMenuButton {
-  display: block;
   background: none;
   border: none;
   cursor: pointer;
@@ -187,7 +212,7 @@
     display: block;
   }
 
-  .mobileMenuButton,
+  .mobileActions,
   .mobileNav {
     display: none;
   }

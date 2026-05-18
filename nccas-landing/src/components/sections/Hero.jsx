@@ -1,37 +1,39 @@
 import { Link } from 'react-scroll';
-import { ORG_INFO } from '../../utils/constants';
+import { useLanguage } from '../../i18n/LanguageContext';
 import Button from '../ui/Button';
 import styles from '../../styles/Hero.module.css';
 
 const Hero = () => {
+  const { t } = useLanguage();
+
   return (
     <section id="home" className={styles.hero}>
       <div className={`container ${styles.heroContainer}`}>
         <div className={styles.heroContent}>
           <h1 className={styles.heroTitle}>
-            {ORG_INFO.name}
+            {t.hero.orgName}
           </h1>
           <p className={styles.heroSubtitle}>
-            {ORG_INFO.nameChinese}
+            {t.hero.orgNameChinese}
           </p>
           <p className={styles.heroTagline}>
-            {ORG_INFO.tagline}
+            {t.hero.tagline}
           </p>
           <Link to="events" smooth={true} duration={500} offset={-80} className={styles.eventBanner}>
-            <span className={styles.eventBannerLabel}>🌸 Upcoming Event</span>
-            <span className={styles.eventBannerTitle}>NCCAS 2026 Spring Carnival Grand Opening</span>
+            <span className={styles.eventBannerLabel}>{t.hero.upcomingEvent}</span>
+            <span className={styles.eventBannerTitle}>{t.hero.eventTitle}</span>
             <span className={styles.eventBannerArrow}>→</span>
           </Link>
 
           <div className={styles.heroButtons}>
             <Link to="about" smooth={true} duration={500} offset={-80}>
               <Button variant="primary" size="large">
-                Learn More
+                {t.hero.learnMore}
               </Button>
             </Link>
             <Link to="contact" smooth={true} duration={500} offset={-80}>
               <Button variant="outline" size="large">
-                Get in Touch
+                {t.hero.getInTouch}
               </Button>
             </Link>
           </div>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { useLanguage } from '../../i18n/LanguageContext';
 import Section from '../ui/Section';
 import Button from '../ui/Button';
 import { ORG_INFO } from '../../utils/constants';
@@ -7,7 +8,8 @@ import styles from '../../styles/ContactForm.module.css';
 
 const ContactForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState(null); // 'success' or 'error'
+  const [submitStatus, setSubmitStatus] = useState(null);
+  const { t } = useLanguage();
 
   const {
     register,
@@ -16,48 +18,31 @@ const ContactForm = () => {
     reset
   } = useForm();
 
-  const onSubmit = async (data) => {
+  const onSubmit = async () => {
     setIsSubmitting(true);
     setSubmitStatus(null);
 
     try {
-      // Replace with your actual FormSpree endpoint
-      // Sign up at https://formspree.io/ and get your form endpoint
       const FORMSPREE_ENDPOINT = 'YOUR_FORMSPREE_ENDPOINT_HERE';
 
-      // For demo purposes, simulate form submission
-      // Remove this setTimeout and uncomment the fetch when you have a FormSpree endpoint
       await new Promise(resolve => setTimeout(resolve, 1500));
 
       /* Uncomment this when you have a FormSpree endpoint:
       const response = await fetch(FORMSPREE_ENDPOINT, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
-
-      if (!response.ok) {
-        throw new Error('Form submission failed');
-      }
+      if (!response.ok) throw new Error('Form submission failed');
       */
 
       setSubmitStatus('success');
       reset();
-
-      // Clear success message after 5 seconds
-      setTimeout(() => {
-        setSubmitStatus(null);
-      }, 5000);
+      setTimeout(() => setSubmitStatus(null), 5000);
     } catch (error) {
       console.error('Form submission error:', error);
       setSubmitStatus('error');
-
-      // Clear error message after 5 seconds
-      setTimeout(() => {
-        setSubmitStatus(null);
-      }, 5000);
+      setTimeout(() => setSubmitStatus(null), 5000);
     } finally {
       setIsSubmitting(false);
     }
@@ -67,19 +52,16 @@ const ContactForm = () => {
     <Section id="contact" background="light" size="large">
       <div className={styles.contactContainer}>
         <div className={styles.contactInfo}>
-          <h2 className={styles.contactTitle}>Get in Touch</h2>
-          <p className={styles.contactDescription}>
-            Have questions or want to get involved? We'd love to hear from you!
-            Fill out the form and we'll get back to you as soon as possible.
-          </p>
+          <h2 className={styles.contactTitle}>{t.contact.title}</h2>
+          <p className={styles.contactDescription}>{t.contact.description}</p>
 
           <div className={styles.contactDetails}>
             <div className={styles.contactItem}>
-              <h4>Email</h4>
+              <h4>{t.contact.emailLabel}</h4>
               <a href={`mailto:${ORG_INFO.email}`}>{ORG_INFO.email}</a>
             </div>
             <div className={styles.contactItem}>
-              <h4>Location</h4>
+              <h4>{t.contact.locationLabel}</h4>
               <p>{ORG_INFO.location}</p>
             </div>
           </div>
@@ -87,76 +69,66 @@ const ContactForm = () => {
 
         <div className={styles.formWrapper}>
           <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
-            {/* Name Field */}
             <div className={styles.formGroup}>
               <label htmlFor="name" className={styles.label}>
-                Name <span className={styles.required}>*</span>
+                {t.contact.nameLabel} <span className={styles.required}>{t.contact.required}</span>
               </label>
               <input
                 type="text"
                 id="name"
                 className={`${styles.input} ${errors.name ? styles.inputError : ''}`}
                 {...register('name', {
-                  required: 'Name is required',
-                  minLength: { value: 2, message: 'Name must be at least 2 characters' }
+                  required: t.contact.nameRequired,
+                  minLength: { value: 2, message: t.contact.nameMinLength }
                 })}
                 aria-invalid={errors.name ? 'true' : 'false'}
               />
               {errors.name && (
-                <span className={styles.errorMessage} role="alert">
-                  {errors.name.message}
-                </span>
+                <span className={styles.errorMessage} role="alert">{errors.name.message}</span>
               )}
             </div>
 
-            {/* Email Field */}
             <div className={styles.formGroup}>
               <label htmlFor="email" className={styles.label}>
-                Email <span className={styles.required}>*</span>
+                {t.contact.emailFieldLabel} <span className={styles.required}>{t.contact.required}</span>
               </label>
               <input
                 type="email"
                 id="email"
                 className={`${styles.input} ${errors.email ? styles.inputError : ''}`}
                 {...register('email', {
-                  required: 'Email is required',
+                  required: t.contact.emailRequired,
                   pattern: {
                     value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                    message: 'Invalid email address'
+                    message: t.contact.emailInvalid
                   }
                 })}
                 aria-invalid={errors.email ? 'true' : 'false'}
               />
               {errors.email && (
-                <span className={styles.errorMessage} role="alert">
-                  {errors.email.message}
-                </span>
+                <span className={styles.errorMessage} role="alert">{errors.email.message}</span>
               )}
             </div>
 
-            {/* Message Field */}
             <div className={styles.formGroup}>
               <label htmlFor="message" className={styles.label}>
-                Message <span className={styles.required}>*</span>
+                {t.contact.messageLabel} <span className={styles.required}>{t.contact.required}</span>
               </label>
               <textarea
                 id="message"
                 rows="5"
                 className={`${styles.textarea} ${errors.message ? styles.inputError : ''}`}
                 {...register('message', {
-                  required: 'Message is required',
-                  minLength: { value: 10, message: 'Message must be at least 10 characters' }
+                  required: t.contact.messageRequired,
+                  minLength: { value: 10, message: t.contact.messageMinLength }
                 })}
                 aria-invalid={errors.message ? 'true' : 'false'}
               />
               {errors.message && (
-                <span className={styles.errorMessage} role="alert">
-                  {errors.message.message}
-                </span>
+                <span className={styles.errorMessage} role="alert">{errors.message.message}</span>
               )}
             </div>
 
-            {/* Submit Button */}
             <Button
               type="submit"
               variant="accent"
@@ -164,20 +136,14 @@ const ContactForm = () => {
               disabled={isSubmitting}
               className={styles.submitButton}
             >
-              {isSubmitting ? 'Sending...' : 'Send Message'}
+              {isSubmitting ? t.contact.sending : t.contact.sendMessage}
             </Button>
 
-            {/* Status Messages */}
             {submitStatus === 'success' && (
-              <div className={styles.successMessage} role="status">
-                Thank you for your message! We'll get back to you soon.
-              </div>
+              <div className={styles.successMessage} role="status">{t.contact.successMessage}</div>
             )}
-
             {submitStatus === 'error' && (
-              <div className={styles.errorMessageBox} role="alert">
-                There was an error sending your message. Please try again or email us directly.
-              </div>
+              <div className={styles.errorMessageBox} role="alert">{t.contact.errorMessage}</div>
             )}
           </form>
         </div>

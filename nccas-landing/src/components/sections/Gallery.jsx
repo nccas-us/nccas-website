@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLanguage } from '../../i18n/LanguageContext';
 import Section from '../ui/Section';
 import Modal from '../ui/Modal';
 import { galleryImages } from '../../assets/data/galleryImages';
@@ -7,6 +8,7 @@ import styles from '../../styles/Gallery.module.css';
 const Gallery = () => {
   const [selectedImageIndex, setSelectedImageIndex] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const { t } = useLanguage();
 
   const openModal = (index) => {
     setSelectedImageIndex(index);
@@ -41,10 +43,8 @@ const Gallery = () => {
   return (
     <Section id="gallery" background="white" size="large">
       <div className={styles.galleryHeader}>
-        <h2 className={styles.galleryTitle}>Event Gallery</h2>
-        <p className={styles.galleryDescription}>
-          Explore moments from our community events, cultural celebrations, and gatherings
-        </p>
+        <h2 className={styles.galleryTitle}>{t.gallery.title}</h2>
+        <p className={styles.galleryDescription}>{t.gallery.description}</p>
       </div>
 
       <div className={styles.galleryGrid}>
@@ -71,14 +71,13 @@ const Gallery = () => {
         ))}
       </div>
 
-      {/* Modal for full-size image */}
       {isModalOpen && selectedImageIndex !== null && (
         <Modal isOpen={isModalOpen} onClose={closeModal}>
           <div className={styles.modalImageContainer} onKeyDown={handleKeyDown}>
             <button
               className={styles.navButton + ' ' + styles.prevButton}
               onClick={goToPrevious}
-              aria-label="Previous image"
+              aria-label={t.gallery.prevImage}
             >
               ‹
             </button>
@@ -100,7 +99,7 @@ const Gallery = () => {
             <button
               className={styles.navButton + ' ' + styles.nextButton}
               onClick={goToNext}
-              aria-label="Next image"
+              aria-label={t.gallery.nextImage}
             >
               ›
             </button>

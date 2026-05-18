@@ -1,3 +1,4 @@
+import { LanguageProvider } from './i18n/LanguageContext';
 import Layout from './components/layout/Layout';
 import Hero from './components/sections/Hero';
 import About from './components/sections/About';
@@ -7,13 +8,15 @@ import ContactForm from './components/sections/ContactForm';
 
 function App() {
   return (
-    <Layout>
-      <Hero />
-      <About />
-      <Events />
-      <Gallery />
-      <ContactForm />
-    </Layout>
+    <LanguageProvider>
+      <Layout>
+        <Hero />
+        <About />
+        <Events />
+        <Gallery />
+        <ContactForm />
+      </Layout>
+    </LanguageProvider>
   );
 }
 

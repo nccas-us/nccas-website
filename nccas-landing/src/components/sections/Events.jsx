@@ -1,20 +1,16 @@
+import { useLanguage } from '../../i18n/LanguageContext';
 import Section from '../ui/Section';
 import styles from '../../styles/Events.module.css';
 import carnival2026Flyer from '../../assets/images/carniva 2026 flyer.jpg';
 
-const highlights = [
-  'Cultural performances & talent showcases',
-  'Family-friendly activities & interactive experiences',
-  'Multicultural and traditional exhibitions',
-  'Hometown flavors & shared cuisine',
-];
-
 const Events = () => {
+  const { t } = useLanguage();
+
   return (
     <Section id="events" background="light" size="large">
       <div className={styles.header}>
-        <h2 className={styles.title}>Upcoming Events</h2>
-        <p className={styles.subtitle}>Join us for community gatherings that celebrate culture, friendship, and shared heritage.</p>
+        <h2 className={styles.title}>{t.events.title}</h2>
+        <p className={styles.subtitle}>{t.events.subtitle}</p>
       </div>
 
       <article className={styles.eventCard}>
@@ -22,7 +18,7 @@ const Events = () => {
         <div className={styles.flyerWrapper}>
           <img
             src={carnival2026Flyer}
-            alt="2026 Spring Carnival flyer — NCCAS, Saturday May 30 at Lake Wheeler Park"
+            alt={t.events.flyerAlt}
             className={styles.flyer}
             loading="lazy"
           />
@@ -30,43 +26,42 @@ const Events = () => {
 
         {/* Details */}
         <div className={styles.details}>
-          <div className={styles.badge}>🌸 Spring Carnival 2026</div>
+          <div className={styles.badge}>{t.events.badge}</div>
           <a href="https://tinyurl.com/2026-spring-carnival" target="_blank" rel="noopener noreferrer" className={styles.ticketLink}>
-            🎟️ Purchase Tickets
+            {t.events.purchaseTickets}
           </a>
 
-          <p className={styles.eventSubtitle}>NCCAS 2026 Spring Carnival Grand Opening</p>
+          <p className={styles.eventSubtitle}>{t.events.eventSubtitle}</p>
 
           {/* Date / Location */}
           <ul className={styles.metaList}>
             <li className={styles.metaItem}>
               <span className={styles.metaIcon}>📅</span>
-              <span><strong>Saturday, May 30, 2026</strong> · 10:00 AM – 4:00 PM</span>
+              <span><strong>{t.events.date}</strong> · {t.events.time}</span>
             </li>
             <li className={styles.metaItem}>
               <span className={styles.metaIcon}>📍</span>
-              <span><strong>Lake Wheeler Park</strong></span>
+              <span><strong>{t.events.location}</strong></span>
             </li>
           </ul>
 
           {/* Description */}
           <div className={styles.description}>
+            <p>{t.events.description1}</p>
             <p>
-              As the gentle spring breeze sweeps across the green fields, nature awakens—vibrant and full of life.
-              Friends, are your memories awakening too?
-            </p>
-            <p>
-              Following our beloved spring, mid-autumn, and Lunar New Year celebrations, the{' '}
-              <strong>North Carolina Chinese American Society</strong> is proud to bring you the{' '}
-              <strong>2026 Spring Carnival</strong>—returning in full swing this May!
+              {t.events.description2Start}
+              <strong>{t.events.description2Org}</strong>
+              {t.events.description2Mid}
+              <strong>{t.events.description2Event}</strong>
+              {t.events.description2End}
             </p>
           </div>
 
           {/* Highlights */}
           <div className={styles.highlights}>
-            <h4 className={styles.highlightsTitle}>🏮 Event Highlights</h4>
+            <h4 className={styles.highlightsTitle}>{t.events.highlightsTitle}</h4>
             <ul className={styles.highlightsList}>
-              {highlights.map((item, i) => (
+              {t.events.highlights.map((item, i) => (
                 <li key={i} className={styles.highlightItem}>
                   <span className={styles.checkmark}>✦</span>
                   {item}
@@ -77,11 +72,11 @@ const Events = () => {
 
           {/* CTA */}
           <p className={styles.cta}>
-            Bring your family, invite your friends—<strong>NCCAS looks forward to welcoming you!</strong>
+            {t.events.cta}<strong>{t.events.ctaBold}</strong>
           </p>
           <p className={styles.cta}>
             <a href="https://tinyurl.com/2026-spring-carnival" target="_blank" rel="noopener noreferrer" className={styles.ticketLink}>
-              🎟️ Purchase Tickets
+              {t.events.purchaseTickets}
             </a>
           </p>
         </div>
