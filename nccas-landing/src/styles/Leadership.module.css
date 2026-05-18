@@ -45,6 +45,29 @@
   font-style: italic;
 }
 
+.photo {
+  width: 100%;
+  height: auto;
+  border-radius: var(--border-radius);
+  margin-bottom: var(--spacing-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.photoHalf {
+  width: 50%;
+  height: auto;
+  border-radius: var(--border-radius);
+  margin-bottom: var(--spacing-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.photoRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+}
+
 /* ── Member Organizations ────────────────────── */
 
 .orgGrid {
@@ -170,6 +193,10 @@
   }
 
   .execGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .photoRow {
     grid-template-columns: 1fr 1fr;
   }
 }

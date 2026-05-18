@@ -1,6 +1,9 @@
 import { useLanguage } from '../../i18n/LanguageContext';
 import Section from '../ui/Section';
 import styles from '../../styles/Leadership.module.css';
+import boardPhoto from '../../assets/images/board 2026.jpg';
+import execPhoto1 from '../../assets/images/executive committee1 2026.jpg';
+import execPhoto2 from '../../assets/images/executive committee2 2026.jpg';
 
 const Leadership = () => {
   const { t } = useLanguage();
@@ -27,6 +30,7 @@ const Leadership = () => {
       {/* Board of Directors */}
       <div className={styles.block}>
         <h3 className={styles.blockTitle}>{l.boardTitle}</h3>
+        <img src={boardPhoto} alt={l.boardTitle} className={styles.photoHalf} loading="lazy" />
 
         <div className={styles.chairCard}>
           <span className={styles.chairLabel}>{l.boardChairTitle}</span>
@@ -48,6 +52,10 @@ const Leadership = () => {
       {/* Executive Committee */}
       <div className={styles.block}>
         <h3 className={styles.blockTitle}>{l.execTitle}</h3>
+        <div className={styles.photoRow}>
+          <img src={execPhoto1} alt={l.execTitle} className={styles.photo} loading="lazy" />
+          <img src={execPhoto2} alt={l.execTitle} className={styles.photo} loading="lazy" />
+        </div>
         <p className={styles.note}>{l.execNote}</p>
         <div className={styles.execGrid}>
           {l.execMembers.map((m, i) => (

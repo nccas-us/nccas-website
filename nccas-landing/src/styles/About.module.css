@@ -56,15 +56,144 @@
   line-height: 1.6;
 }
 
-/* Tablet and up */
+/* ── Content Blocks ──────────────────────────── */
+
+.contentBlock {
+  margin-top: var(--spacing-xl);
+  max-width: 900px;
+}
+
+.blockTitle {
+  color: var(--color-secondary);
+  font-size: var(--font-size-2xl);
+  margin-bottom: var(--spacing-sm);
+  padding-bottom: var(--spacing-xs);
+  border-bottom: 3px solid var(--color-accent);
+  display: inline-block;
+}
+
+.bodyText {
+  font-size: var(--font-size-base);
+  color: var(--color-gray-dark);
+  line-height: 1.9;
+  margin-bottom: var(--spacing-sm);
+}
+
+/* ── Timeline ────────────────────────────────── */
+
+.timeline {
+  list-style: none;
+  margin: var(--spacing-sm) 0;
+  padding-left: var(--spacing-md);
+  border-left: 3px solid var(--color-primary);
+}
+
+.timelineItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 0 8px var(--spacing-sm);
+  position: relative;
+}
+
+.timelineItem::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--spacing-md) - 5px);
+  top: 14px;
+  width: 10px;
+  height: 10px;
+  background: var(--color-primary);
+  border-radius: 50%;
+}
+
+.timelineDate {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.timelineEvent {
+  font-size: var(--font-size-base);
+  color: var(--color-gray-dark);
+  line-height: 1.6;
+}
+
+/* ── Milestones ──────────────────────────────── */
+
+.milestoneList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  margin: var(--spacing-sm) 0;
+}
+
+.milestoneItem {
+  padding: 10px 14px;
+  background: var(--color-white);
+  border-radius: var(--border-radius-sm);
+  border-left: 3px solid var(--color-accent);
+  font-size: var(--font-size-base);
+  color: var(--color-gray-dark);
+  line-height: 1.7;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── Quote ────────────────────────────────────── */
+
+.quoteBlock {
+  margin-top: var(--spacing-xl);
+  max-width: 900px;
+  background: linear-gradient(135deg, var(--color-secondary), #003a8c);
+  color: var(--color-white);
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius-lg);
+}
+
+.quoteBlock .blockTitle {
+  color: var(--color-accent);
+  border-bottom-color: rgba(255, 255, 255, 0.3);
+}
+
+.quoteText {
+  font-size: var(--font-size-lg);
+  line-height: 2;
+  font-style: italic;
+  margin-bottom: var(--spacing-sm);
+}
+
+.quoteAuthor {
+  display: block;
+  font-size: var(--font-size-base);
+  font-style: normal;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-align: right;
+}
+
+/* ── Tablet and up ───────────────────────────── */
+
 @media (min-width: 768px) {
   .featuresGrid {
     grid-template-columns: repeat(2, 1fr);
     gap: var(--spacing-lg);
   }
+
+  .timelineItem {
+    flex-direction: row;
+    gap: var(--spacing-sm);
+    align-items: baseline;
+  }
+
+  .timelineDate {
+    min-width: 120px;
+    flex-shrink: 0;
+  }
 }
 
-/* Desktop */
+/* ── Desktop ─────────────────────────────────── */
+
 @media (min-width: 1024px) {
   .featuresGrid {
     grid-template-columns: repeat(4, 1fr);
