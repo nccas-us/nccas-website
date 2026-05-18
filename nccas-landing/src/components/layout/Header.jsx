@@ -5,7 +5,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import styles from '../../styles/Header.module.css';
 import nccasLogo from '../../assets/images/NCCAS logo Chinese.png';
 
-const NAV_IDS = ['home', 'about', 'events', 'gallery', 'contact'];
+const NAV_IDS = ['home', 'about', 'leadership', 'events', 'gallery', 'contact'];
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
