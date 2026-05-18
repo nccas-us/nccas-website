@@ -13,8 +13,7 @@ export const ORG_INFO = {
   nameChinese: '北卡华人大联盟',
   abbreviation: 'NCCAS',
   tagline: 'Building Community Through Cultural Connections',
-  email: 'contact@nccas.org',
-  phone: '(919) 555-0123',
+  email: 'info.nccas@gmail.com',
   location: 'Raleigh, North Carolina',
   mission: 'NCCAS is dedicated to promoting Chinese culture, fostering community connections, and supporting the Chinese American community in North Carolina.',
 };
@@ -30,5 +29,5 @@ export const NAV_LINKS = [
 export const SOCIAL_LINKS = {
   facebook: '#',
   wechat: '#',
-  email: 'contact@nccas.org',
+  email: 'info.nccas@gmail.com',
 };

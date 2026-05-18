@@ -169,6 +169,23 @@
   padding-top: var(--spacing-sm);
 }
 
+.ticketLink {
+  display: inline-block;
+  background-color: #22C55E;
+  color: var(--color-white);
+  font-weight: 700;
+  padding: 10px 24px;
+  border-radius: var(--border-radius);
+  text-decoration: none;
+  font-size: var(--font-size-base);
+  transition: background-color var(--transition-fast);
+  width: fit-content;
+}
+
+.ticketLink:hover {
+  background-color: #16A34A;
+}
+
 /* ── Tablet ───────────────────────────────────── */
 
 @media (min-width: 768px) {

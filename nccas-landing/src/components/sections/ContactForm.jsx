@@ -79,10 +79,6 @@ const ContactForm = () => {
               <a href={`mailto:${ORG_INFO.email}`}>{ORG_INFO.email}</a>
             </div>
             <div className={styles.contactItem}>
-              <h4>Phone</h4>
-              <a href={`tel:${ORG_INFO.phone.replace(/\D/g, '')}`}>{ORG_INFO.phone}</a>
-            </div>
-            <div className={styles.contactItem}>
               <h4>Location</h4>
               <p>{ORG_INFO.location}</p>
             </div>
@@ -136,19 +132,6 @@ const ContactForm = () => {
                   {errors.email.message}
                 </span>
               )}
-            </div>
-
-            {/* Phone Field */}
-            <div className={styles.formGroup}>
-              <label htmlFor="phone" className={styles.label}>
-                Phone (optional)
-              </label>
-              <input
-                type="tel"
-                id="phone"
-                className={styles.input}
-                {...register('phone')}
-              />
             </div>
 
             {/* Message Field */}

@@ -24,11 +24,6 @@ const Footer = () => {
                   {ORG_INFO.email}
                 </a>
               </li>
-              <li>
-                <a href={`tel:${ORG_INFO.phone.replace(/\D/g, '')}`} className={styles.footerLink}>
-                  {ORG_INFO.phone}
-                </a>
-              </li>
               <li className={styles.footerText}>{ORG_INFO.location}</li>
             </ul>
           </div>

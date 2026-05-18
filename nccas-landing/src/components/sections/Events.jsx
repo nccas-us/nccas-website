@@ -31,10 +31,10 @@ const Events = () => {
         {/* Details */}
         <div className={styles.details}>
           <div className={styles.badge}>🌸 Spring Carnival 2026</div>
+          <a href="https://tinyurl.com/2026-spring-carnival" target="_blank" rel="noopener noreferrer" className={styles.ticketLink}>
+            🎟️ Purchase Tickets
+          </a>
 
-          <h3 className={styles.eventTitle}>
-            Reunion in Familiar Voices · Spring in Full Bloom
-          </h3>
           <p className={styles.eventSubtitle}>NCCAS 2026 Spring Carnival Grand Opening</p>
 
           {/* Date / Location */}
@@ -78,6 +78,11 @@ const Events = () => {
           {/* CTA */}
           <p className={styles.cta}>
             Bring your family, invite your friends—<strong>NCCAS looks forward to welcoming you!</strong>
+          </p>
+          <p className={styles.cta}>
+            <a href="https://tinyurl.com/2026-spring-carnival" target="_blank" rel="noopener noreferrer" className={styles.ticketLink}>
+              🎟️ Purchase Tickets
+            </a>
           </p>
         </div>
       </article>
