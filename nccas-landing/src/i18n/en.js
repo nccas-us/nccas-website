@@ -13,6 +13,8 @@ const en = {
     tagline: 'Building Community Through Cultural Connections',
     upcomingEvent: '🌸 Upcoming Event',
     eventTitle: 'NCCAS 2026 Spring Carnival Grand Opening',
+    eventDate: '5/30 10:00 AM – 4:00 PM',
+    eventLocation: 'Lake Wheeler Park',
     learnMore: 'Learn More',
     getInTouch: 'Get in Touch',
   },

@@ -13,6 +13,8 @@ const zh = {
     tagline: '以文化为纽带，共建华人社区',
     upcomingEvent: '🌸 即将举办的活动',
     eventTitle: 'NCCAS 2026 春季嘉年华盛大开幕',
+    eventDate: '5/30 上午10:00 – 下午4:00',
+    eventLocation: 'Lake Wheeler Park',
     learnMore: '了解更多',
     getInTouch: '联系我们',
   },

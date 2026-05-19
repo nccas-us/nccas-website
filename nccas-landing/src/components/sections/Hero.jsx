@@ -19,11 +19,16 @@ const Hero = () => {
           <p className={styles.heroTagline}>
             {t.hero.tagline}
           </p>
-          <Link to="events" smooth={true} duration={500} offset={-80} className={styles.eventBanner}>
-            <span className={styles.eventBannerLabel}>{t.hero.upcomingEvent}</span>
-            <span className={styles.eventBannerTitle}>{t.hero.eventTitle}</span>
-            <span className={styles.eventBannerArrow}>→</span>
-          </Link>
+          <div className={styles.eventBanner}>
+            <Link to="events" smooth={true} duration={500} offset={-80} className={styles.eventBannerTop}>
+              <span className={styles.eventBannerLabel}>{t.hero.upcomingEvent}</span>
+              <span className={styles.eventBannerTitle}>{t.hero.eventTitle}</span>
+              <span className={styles.eventBannerInfo}>📅 {t.hero.eventDate} · 📍 {t.hero.eventLocation}</span>
+            </Link>
+            <a href="https://tinyurl.com/2026-spring-carnival" target="_blank" rel="noopener noreferrer" className={styles.ticketLink} onClick={(e) => e.stopPropagation()}>
+              {t.events.purchaseTickets}
+            </a>
+          </div>
 
           <div className={styles.heroButtons}>
             <Link to="about" smooth={true} duration={500} offset={-80}>
