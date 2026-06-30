@@ -81,22 +81,15 @@
   border-radius: 20px;
   padding: 14px 24px;
   margin-bottom: var(--spacing-md);
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
   transition: background var(--transition-fast), border-color var(--transition-fast);
 }
 
 .eventBanner:hover {
   background: rgba(255, 255, 255, 0.2);
   border-color: var(--color-accent);
-}
-
-.eventBannerLink {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-xs);
-  cursor: pointer;
-  flex-wrap: wrap;
-  justify-content: center;
-  text-decoration: none;
 }
 
 .eventBannerLabel {

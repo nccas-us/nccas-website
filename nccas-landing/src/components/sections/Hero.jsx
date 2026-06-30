@@ -19,13 +19,11 @@ const Hero = () => {
           <p className={styles.heroTagline}>
             {t.hero.tagline}
           </p>
-          <div className={styles.eventBanner}>
-            <Link to="events" smooth={true} duration={500} offset={-80} className={styles.eventBannerLink}>
-              <span className={styles.eventBannerLabel}>{t.hero.upcomingEvent}</span>
-              <span className={styles.eventBannerTitle}>{t.hero.eventTitle}</span>
-              <span className={styles.eventBannerInfo}>📅 {t.hero.eventDate} · 📍 {t.hero.eventLocation}</span>
-            </Link>
-          </div>
+          <Link to="events" smooth={true} duration={500} offset={-80} className={styles.eventBanner}>
+            <span className={styles.eventBannerLabel}>{t.hero.upcomingEvent}</span>
+            <span className={styles.eventBannerTitle}>{t.hero.eventTitle}</span>
+            <span className={styles.eventBannerInfo}>📅 {t.hero.eventDate} · 📍 {t.hero.eventLocation}</span>
+          </Link>
 
           <div className={styles.heroButtons}>
             <Link to="about" smooth={true} duration={500} offset={-80}>
