@@ -6,6 +6,7 @@
   background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
   position: relative;
   overflow: hidden;
+  scroll-margin-top: var(--header-height);
 }
 
 /* Decorative elements */
