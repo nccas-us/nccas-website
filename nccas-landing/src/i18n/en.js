@@ -122,7 +122,7 @@ const en = {
       date: 'Saturday Nov 14 – Sunday Nov 15, 2026',
       rainDate: 'Rain date: Nov 21–22, 2026',
       location: 'Sanderford Road Park (10 courts)',
-      coHosts: 'Co-hosted by NCCAS & NC/SC Asian American Pickleball Association',
+      coHosts: 'Co-hosted by NCCAS & CAPTA',
       flyerAlt: '2026 Pickleball Tournament flyer — NCCAS, November 14–15 at Sanderford Road Park',
       description: 'Promoting community exchange, popularizing pickleball, and encouraging players of all levels to participate. This is first and foremost a community friendship event — competition comes second.',
       timelineTitle: '📋 Event Timeline',
