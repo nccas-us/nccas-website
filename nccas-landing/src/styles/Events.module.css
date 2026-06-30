@@ -16,6 +16,35 @@
   line-height: 1.7;
 }
 
+/* ── Section group (upcoming / past) ─────────── */
+
+.sectionGroup {
+  margin-bottom: var(--spacing-lg);
+}
+
+.sectionGroup:last-child {
+  margin-bottom: 0;
+}
+
+.sectionTitle {
+  color: var(--color-secondary);
+  font-size: var(--font-size-2xl);
+  margin-bottom: var(--spacing-sm);
+  padding-bottom: var(--spacing-xs);
+  border-bottom: 2px solid var(--color-primary);
+  display: inline-block;
+}
+
+.stayTuned {
+  font-size: var(--font-size-lg);
+  color: var(--color-gray-dark);
+  text-align: center;
+  padding: var(--spacing-lg) var(--spacing-md);
+  background: var(--color-white);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
 /* ── Event card ───────────────────────────────── */
 
 .eventCard {
@@ -158,32 +187,62 @@
   flex-shrink: 0;
 }
 
-/* ── CTA ──────────────────────────────────────── */
+/* ── Event timeline ──────────────────────────── */
 
-.cta {
-  color: var(--color-secondary);
-  font-size: var(--font-size-lg);
-  line-height: 1.6;
-  margin-bottom: 0;
+.eventTimeline {
   border-top: 1px solid var(--color-gray-medium);
   padding-top: var(--spacing-sm);
 }
 
-.ticketLink {
-  display: inline-block;
-  background-color: #22C55E;
-  color: var(--color-white);
-  font-weight: 700;
-  padding: 10px 24px;
-  border-radius: var(--border-radius);
-  text-decoration: none;
-  font-size: var(--font-size-base);
-  transition: background-color var(--transition-fast);
-  width: fit-content;
+.timelineList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  margin: 0;
 }
 
-.ticketLink:hover {
-  background-color: #16A34A;
+.timelineStep {
+  display: flex;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid var(--color-gray-light);
+}
+
+.timelineStep:last-child {
+  border-bottom: none;
+}
+
+.timelineIcon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.timelineContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.timelinePeriod {
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.timelineLabel {
+  color: var(--color-secondary);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+}
+
+.timelineDetail {
+  color: var(--color-gray-dark);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+  margin: 0;
 }
 
 /* ── Tablet ───────────────────────────────────── */

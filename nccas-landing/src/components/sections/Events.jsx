@@ -1,10 +1,12 @@
 import { useLanguage } from '../../i18n/LanguageContext';
 import Section from '../ui/Section';
 import styles from '../../styles/Events.module.css';
+import pickleballFlyer from '../../assets/images/pickball.png';
 import carnival2026Flyer from '../../assets/images/carniva 2026 flyer.jpg';
 
 const Events = () => {
   const { t } = useLanguage();
+  const pb = t.events.pickleball;
 
   return (
     <Section id="events" background="light" size="large">
@@ -13,74 +15,132 @@ const Events = () => {
         <p className={styles.subtitle}>{t.events.subtitle}</p>
       </div>
 
-      <article className={styles.eventCard}>
-        {/* Flyer */}
-        <div className={styles.flyerWrapper}>
-          <img
-            src={carnival2026Flyer}
-            alt={t.events.flyerAlt}
-            className={styles.flyer}
-            loading="lazy"
-          />
-        </div>
+      {/* Upcoming Events */}
+      <div className={styles.sectionGroup}>
+        <h3 className={styles.sectionTitle}>{t.events.upcomingTitle}</h3>
 
-        {/* Details */}
-        <div className={styles.details}>
-          <div className={styles.badge}>{t.events.badge}</div>
-          <a href="https://tinyurl.com/2026-spring-carnival" target="_blank" rel="noopener noreferrer" className={styles.ticketLink}>
-            {t.events.purchaseTickets}
-          </a>
-
-          <p className={styles.eventSubtitle}>{t.events.eventSubtitle}</p>
-
-          {/* Date / Location */}
-          <ul className={styles.metaList}>
-            <li className={styles.metaItem}>
-              <span className={styles.metaIcon}>📅</span>
-              <span><strong>{t.events.date}</strong> · {t.events.time}</span>
-            </li>
-            <li className={styles.metaItem}>
-              <span className={styles.metaIcon}>📍</span>
-              <span><strong>{t.events.location}</strong></span>
-            </li>
-          </ul>
-
-          {/* Description */}
-          <div className={styles.description}>
-            <p>{t.events.description1}</p>
-            <p>
-              {t.events.description2Start}
-              <strong>{t.events.description2Org}</strong>
-              {t.events.description2Mid}
-              <strong>{t.events.description2Event}</strong>
-              {t.events.description2End}
-            </p>
+        <article className={styles.eventCard}>
+          <div className={styles.flyerWrapper}>
+            <img
+              src={pickleballFlyer}
+              alt={pb.flyerAlt}
+              className={styles.flyer}
+              loading="lazy"
+            />
           </div>
 
-          {/* Highlights */}
-          <div className={styles.highlights}>
-            <h4 className={styles.highlightsTitle}>{t.events.highlightsTitle}</h4>
-            <ul className={styles.highlightsList}>
-              {t.events.highlights.map((item, i) => (
-                <li key={i} className={styles.highlightItem}>
-                  <span className={styles.checkmark}>✦</span>
-                  {item}
-                </li>
-              ))}
+          <div className={styles.details}>
+            <div className={styles.badge}>{pb.badge}</div>
+            <p className={styles.eventSubtitle}>{pb.eventTitle}</p>
+
+            <ul className={styles.metaList}>
+              <li className={styles.metaItem}>
+                <span className={styles.metaIcon}>📅</span>
+                <span><strong>{pb.date}</strong></span>
+              </li>
+              <li className={styles.metaItem}>
+                <span className={styles.metaIcon}>🌧️</span>
+                <span>{pb.rainDate}</span>
+              </li>
+              <li className={styles.metaItem}>
+                <span className={styles.metaIcon}>📍</span>
+                <span><strong>{pb.location}</strong></span>
+              </li>
+              <li className={styles.metaItem}>
+                <span className={styles.metaIcon}>🤝</span>
+                <span>{pb.coHosts}</span>
+              </li>
             </ul>
+
+            <div className={styles.description}>
+              <p>{pb.description}</p>
+            </div>
+
+            <div className={styles.highlights}>
+              <h4 className={styles.highlightsTitle}>{pb.highlightsTitle}</h4>
+              <ul className={styles.highlightsList}>
+                {pb.highlights.map((item, i) => (
+                  <li key={i} className={styles.highlightItem}>
+                    <span className={styles.checkmark}>✦</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className={styles.eventTimeline}>
+              <h4 className={styles.highlightsTitle}>{pb.timelineTitle}</h4>
+              <ol className={styles.timelineList}>
+                {pb.timeline.map((step, i) => (
+                  <li key={i} className={styles.timelineStep}>
+                    <span className={styles.timelineIcon}>{step.icon}</span>
+                    <div className={styles.timelineContent}>
+                      <strong className={styles.timelinePeriod}>{step.period}</strong>
+                      <span className={styles.timelineLabel}>{step.label}</span>
+                      <p className={styles.timelineDetail}>{step.detail}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      {/* Past Events */}
+      <div className={styles.sectionGroup}>
+        <h3 className={styles.sectionTitle}>{t.events.pastTitle}</h3>
+
+        <article className={styles.eventCard}>
+          <div className={styles.flyerWrapper}>
+            <img
+              src={carnival2026Flyer}
+              alt={t.events.flyerAlt}
+              className={styles.flyer}
+              loading="lazy"
+            />
           </div>
 
-          {/* CTA */}
-          <p className={styles.cta}>
-            {t.events.cta}<strong>{t.events.ctaBold}</strong>
-          </p>
-          <p className={styles.cta}>
-            <a href="https://tinyurl.com/2026-spring-carnival" target="_blank" rel="noopener noreferrer" className={styles.ticketLink}>
-              {t.events.purchaseTickets}
-            </a>
-          </p>
-        </div>
-      </article>
+          <div className={styles.details}>
+            <div className={styles.badge}>{t.events.badge}</div>
+            <p className={styles.eventSubtitle}>{t.events.eventSubtitle}</p>
+
+            <ul className={styles.metaList}>
+              <li className={styles.metaItem}>
+                <span className={styles.metaIcon}>📅</span>
+                <span><strong>{t.events.date}</strong> · {t.events.time}</span>
+              </li>
+              <li className={styles.metaItem}>
+                <span className={styles.metaIcon}>📍</span>
+                <span><strong>{t.events.location}</strong></span>
+              </li>
+            </ul>
+
+            <div className={styles.description}>
+              <p>{t.events.description1}</p>
+              <p>
+                {t.events.description2Start}
+                <strong>{t.events.description2Org}</strong>
+                {t.events.description2Mid}
+                <strong>{t.events.description2Event}</strong>
+                {t.events.description2End}
+              </p>
+            </div>
+
+            <div className={styles.highlights}>
+              <h4 className={styles.highlightsTitle}>{t.events.highlightsTitle}</h4>
+              <ul className={styles.highlightsList}>
+                {t.events.highlights.map((item, i) => (
+                  <li key={i} className={styles.highlightItem}>
+                    <span className={styles.checkmark}>✦</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
     </Section>
   );
 };

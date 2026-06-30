@@ -89,7 +89,7 @@
   border-color: var(--color-accent);
 }
 
-.eventBannerTop {
+.eventBannerLink {
   display: flex;
   align-items: center;
   gap: var(--spacing-xs);
@@ -118,24 +118,6 @@
   color: rgba(255, 255, 255, 0.85);
   width: 100%;
   text-align: center;
-}
-
-.ticketLink {
-  display: inline-block;
-  background: var(--color-accent);
-  color: var(--color-primary);
-  font-weight: 700;
-  font-size: var(--font-size-sm);
-  padding: 6px 20px;
-  border-radius: 100px;
-  text-decoration: none;
-  margin-top: 4px;
-  transition: background var(--transition-fast), transform var(--transition-fast);
-}
-
-.ticketLink:hover {
-  background: #ffe34d;
-  transform: translateY(-2px);
 }
 
 .heroButtons {
