@@ -209,12 +209,6 @@ select:focus-visible {
   max-width: var(--max-width-narrow);
 }
 
-.section,
-.section-sm,
-.section-lg {
-  scroll-margin-top: var(--header-height);
-}
-
 .section {
   padding-top: calc(var(--spacing-lg) * 0.25);
   padding-bottom: var(--spacing-lg);
