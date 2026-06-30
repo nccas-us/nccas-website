@@ -30,7 +30,7 @@ const Leadership = () => {
       {/* Board of Directors */}
       <div className={styles.block}>
         <h3 className={styles.blockTitle}>{l.boardTitle}</h3>
-        <img src={boardPhoto} alt={l.boardTitle} className={styles.photoHalf} loading="lazy" />
+        <img src={boardPhoto} alt={l.boardTitle} className={styles.photoHalf} loading="lazy" width={1024} height={757} />
 
         <div className={styles.chairCard}>
           <span className={styles.chairLabel}>{l.boardChairTitle}</span>
@@ -53,8 +53,8 @@ const Leadership = () => {
       <div className={styles.block}>
         <h3 className={styles.blockTitle}>{l.execTitle}</h3>
         <div className={styles.photoRow}>
-          <img src={execPhoto1} alt={l.execTitle} className={styles.photo} loading="lazy" />
-          <img src={execPhoto2} alt={l.execTitle} className={styles.photo} loading="lazy" />
+          <img src={execPhoto1} alt={l.execTitle} className={styles.photo} loading="lazy" width={1024} height={682} />
+          <img src={execPhoto2} alt={l.execTitle} className={styles.photo} loading="lazy" width={1024} height={866} />
         </div>
         <p className={styles.note}>{l.execNote}</p>
         <div className={styles.execGrid}>

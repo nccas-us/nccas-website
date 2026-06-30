@@ -26,6 +26,8 @@ const Events = () => {
               alt={pb.flyerAlt}
               className={styles.flyer}
               loading="lazy"
+              width={1024}
+              height={1536}
             />
           </div>
 
@@ -98,6 +100,8 @@ const Events = () => {
               alt={t.events.flyerAlt}
               className={styles.flyer}
               loading="lazy"
+              width={1279}
+              height={1706}
             />
           </div>
 
