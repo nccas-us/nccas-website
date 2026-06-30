@@ -120,8 +120,12 @@
   flex-wrap: wrap;
 }
 
-.heroButtons a {
-  text-decoration: none;
+.heroButtons > button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Mobile adjustments */
@@ -148,7 +152,7 @@
     align-items: center;
   }
 
-  .heroButtons a {
+  .heroButtons > button {
     width: 100%;
     max-width: 300px;
   }

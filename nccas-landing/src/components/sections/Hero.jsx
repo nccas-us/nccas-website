@@ -1,7 +1,13 @@
-import { Link } from 'react-scroll';
 import { useLanguage } from '../../i18n/LanguageContext';
 import Button from '../ui/Button';
 import styles from '../../styles/Hero.module.css';
+
+const scrollToSection = (id) => {
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+};
 
 const Hero = () => {
   const { t } = useLanguage();
@@ -19,23 +25,23 @@ const Hero = () => {
           <p className={styles.heroTagline}>
             {t.hero.tagline}
           </p>
-          <Link to="events" smooth={true} duration={500} offset={-70} className={styles.eventBanner}>
+          <button type="button" onClick={() => scrollToSection('events')} className={styles.eventBanner}>
             <span className={styles.eventBannerLabel}>{t.hero.upcomingEvent}</span>
             <span className={styles.eventBannerTitle}>{t.hero.eventTitle}</span>
             <span className={styles.eventBannerInfo}>📅 {t.hero.eventDate} · 📍 {t.hero.eventLocation}</span>
-          </Link>
+          </button>
 
           <div className={styles.heroButtons}>
-            <Link to="about" smooth={true} duration={500} offset={-70}>
+            <button type="button" onClick={() => scrollToSection('about')}>
               <Button variant="primary" size="large">
                 {t.hero.learnMore}
               </Button>
-            </Link>
-            <Link to="contact" smooth={true} duration={500} offset={-70}>
+            </button>
+            <button type="button" onClick={() => scrollToSection('contact')}>
               <Button variant="outline" size="large">
                 {t.hero.getInTouch}
               </Button>
-            </Link>
+            </button>
           </div>
         </div>
       </div>
