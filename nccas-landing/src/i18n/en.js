@@ -134,9 +134,9 @@ const en = {
       ],
       documentsTitle: '📄 Related Documents',
       documents: [
-        { label: 'Tournament Timeline', file: '时间线-2026北卡华人匹克球友谊赛.pdf' },
-        { label: 'Team Formation Guidelines', file: '2026北卡华人匹克球友谊赛组队指导意见.pdf' },
-        { label: 'Community Play Initiative', file: '关于积极开展打球交流活动的倡议.pdf' },
+        { label: 'Tournament Timeline', file: 'tournament-timeline-en.pdf' },
+        { label: 'Team Formation Guidelines', file: 'team-formation-guidelines-en.pdf' },
+        { label: 'Community Play Initiative', file: 'community-play-initiative-en.pdf' },
       ],
       signupTitle: '🙋 Individual Sign-Up',
       signupText: "If you'd like to join the tournament but don't have a team yet, scan the WeChat QR code below to add our contact — we'll add you to the individual sign-up WeChat group, then help match you with a team based on mutual interest and fit.",
