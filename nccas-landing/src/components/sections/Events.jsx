@@ -3,6 +3,7 @@ import Section from '../ui/Section';
 import styles from '../../styles/Events.module.css';
 import pickleballFlyer from '../../assets/images/pickball.png';
 import carnival2026Flyer from '../../assets/images/carniva 2026 flyer.jpg';
+import ququQrCode from '../../assets/images/qrcode-ququ.jpg';
 
 const Events = () => {
   const { t } = useLanguage();
@@ -70,20 +71,34 @@ const Events = () => {
               </ul>
             </div>
 
-            <div className={styles.eventTimeline}>
-              <h4 className={styles.highlightsTitle}>{pb.timelineTitle}</h4>
-              <ol className={styles.timelineList}>
-                {pb.timeline.map((step, i) => (
-                  <li key={i} className={styles.timelineStep}>
-                    <span className={styles.timelineIcon}>{step.icon}</span>
-                    <div className={styles.timelineContent}>
-                      <strong className={styles.timelinePeriod}>{step.period}</strong>
-                      <span className={styles.timelineLabel}>{step.label}</span>
-                      <p className={styles.timelineDetail}>{step.detail}</p>
-                    </div>
+            <div className={styles.documents}>
+              <h4 className={styles.highlightsTitle}>{pb.documentsTitle}</h4>
+              <ul className={styles.documentsList}>
+                {pb.documents.map((doc, i) => (
+                  <li key={i}>
+                    <a
+                      href={`/documents/pickball2026/${encodeURIComponent(doc.file)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.documentLink}
+                    >
+                      📄 {doc.label}
+                    </a>
                   </li>
                 ))}
-              </ol>
+              </ul>
+            </div>
+
+            <div className={styles.signup}>
+              <h4 className={styles.highlightsTitle}>{pb.signupTitle}</h4>
+              <p className={styles.description}>{pb.signupText}</p>
+              <p className={styles.signupNote}>{pb.signupNote}</p>
+              <img
+                src={ququQrCode}
+                alt={pb.qrCodeAlt}
+                className={styles.qrCode}
+                loading="lazy"
+              />
             </div>
           </div>
         </article>

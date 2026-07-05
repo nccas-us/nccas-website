@@ -187,62 +187,52 @@
   flex-shrink: 0;
 }
 
-/* ── Event timeline ──────────────────────────── */
+/* ── Documents ────────────────────────────────── */
 
-.eventTimeline {
+.documents {
   border-top: 1px solid var(--color-gray-medium);
   padding-top: var(--spacing-sm);
 }
 
-.timelineList {
+.documentsList {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0;
+  gap: 8px;
   padding: 0;
   margin: 0;
 }
 
-.timelineStep {
-  display: flex;
-  gap: var(--spacing-sm);
-  padding: var(--spacing-sm) 0;
-  border-bottom: 1px solid var(--color-gray-light);
-}
-
-.timelineStep:last-child {
-  border-bottom: none;
-}
-
-.timelineIcon {
-  font-size: 1.4rem;
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-.timelineContent {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.timelinePeriod {
+.documentLink {
   color: var(--color-primary);
-  font-size: var(--font-size-sm);
-  font-weight: 700;
-}
-
-.timelineLabel {
-  color: var(--color-secondary);
   font-size: var(--font-size-base);
   font-weight: 600;
+  text-decoration: none;
 }
 
-.timelineDetail {
-  color: var(--color-gray-dark);
-  font-size: var(--font-size-sm);
-  line-height: 1.6;
-  margin: 0;
+.documentLink:hover {
+  text-decoration: underline;
+}
+
+/* ── Individual sign-up ───────────────────────── */
+
+.signup {
+  border-top: 1px solid var(--color-gray-medium);
+  padding-top: var(--spacing-sm);
+}
+
+.signupNote {
+  color: var(--color-secondary);
+  font-weight: 700;
+  margin: var(--spacing-xs) 0 0;
+}
+
+.qrCode {
+  width: 160px;
+  height: auto;
+  margin-top: var(--spacing-sm);
+  border-radius: var(--border-radius-sm);
+  box-shadow: var(--shadow-sm);
 }
 
 /* ── Tablet ───────────────────────────────────── */
