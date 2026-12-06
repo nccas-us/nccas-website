@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import Section from '../components/ui/Section';
-import { galleryImages } from '../assets/data/galleryImages';
+import { getGalleryEvent } from '../assets/data/galleryImages';
 import styles from '../styles/PickleballRecap.module.css';
 
 const PickleballRecap = () => {
@@ -131,7 +131,7 @@ const PickleballRecap = () => {
       <Section background="light">
         <h2 className={styles.sectionTitle}>{r.photosTitle}</h2>
         <div className={styles.photoGrid}>
-          {galleryImages.map((image) => (
+          {getGalleryEvent('pickleball-2026').images.map((image) => (
             <img
               key={image.id}
               src={image.src}

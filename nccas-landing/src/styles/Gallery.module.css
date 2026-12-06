@@ -16,11 +16,36 @@
   line-height: 1.8;
 }
 
+/* One block per event: title + date, then the photo grid */
+.eventGroup {
+  margin-bottom: var(--spacing-lg);
+}
+
+.eventGroup:last-of-type {
+  margin-bottom: 0;
+}
+
+.eventHeader {
+  margin-bottom: var(--spacing-sm);
+  padding-bottom: var(--spacing-xs);
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.eventTitle {
+  color: var(--color-secondary);
+  font-size: var(--font-size-2xl);
+  margin-bottom: 4px;
+}
+
+.eventDate {
+  color: var(--color-gray-dark);
+  font-size: var(--font-size-sm);
+}
+
 .galleryGrid {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--spacing-sm);
-  margin-top: var(--spacing-lg);
 }
 
 .galleryItem {

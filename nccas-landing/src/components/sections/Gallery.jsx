@@ -2,34 +2,36 @@ import { useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import Section from '../ui/Section';
 import Modal from '../ui/Modal';
-import { galleryImages } from '../../assets/data/galleryImages';
+import { galleryEvents } from '../../assets/data/galleryImages';
 import styles from '../../styles/Gallery.module.css';
 
 const Gallery = () => {
-  const [selectedImageIndex, setSelectedImageIndex] = useState(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  // { eventIndex, imageIndex } of the photo open in the modal, or null
+  const [selected, setSelected] = useState(null);
   const { t, language } = useLanguage();
 
-  const openModal = (index) => {
-    setSelectedImageIndex(index);
-    setIsModalOpen(true);
+  const selectedImages = selected ? galleryEvents[selected.eventIndex].images : [];
+
+  const openModal = (eventIndex, imageIndex) => {
+    setSelected({ eventIndex, imageIndex });
   };
 
   const closeModal = () => {
-    setIsModalOpen(false);
-    setSelectedImageIndex(null);
+    setSelected(null);
   };
 
   const goToPrevious = () => {
-    setSelectedImageIndex((prevIndex) =>
-      prevIndex === 0 ? galleryImages.length - 1 : prevIndex - 1
-    );
+    setSelected((prev) => ({
+      ...prev,
+      imageIndex: prev.imageIndex === 0 ? selectedImages.length - 1 : prev.imageIndex - 1
+    }));
   };
 
   const goToNext = () => {
-    setSelectedImageIndex((prevIndex) =>
-      prevIndex === galleryImages.length - 1 ? 0 : prevIndex + 1
-    );
+    setSelected((prev) => ({
+      ...prev,
+      imageIndex: prev.imageIndex === selectedImages.length - 1 ? 0 : prev.imageIndex + 1
+    }));
   };
 
   const handleKeyDown = (e) => {
@@ -40,6 +42,8 @@ const Gallery = () => {
     }
   };
 
+  const selectedImage = selected ? selectedImages[selected.imageIndex] : null;
+
   return (
     <Section id="gallery" background="white" size="large">
       <div className={styles.galleryHeader}>
@@ -47,32 +51,41 @@ const Gallery = () => {
         <p className={styles.galleryDescription}>{t.gallery.description}</p>
       </div>
 
-      <div className={styles.galleryGrid}>
-        {galleryImages.map((image, index) => (
-          <div
-            key={image.id}
-            className={styles.galleryItem}
-            onClick={() => openModal(index)}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => e.key === 'Enter' && openModal(index)}
-            aria-label={`View ${image.caption[language]}`}
-          >
-            <img
-              src={image.src}
-              alt={image.caption[language]}
-              className={styles.galleryImage}
-              loading="lazy"
-            />
-            <div className={styles.galleryOverlay}>
-              <p className={styles.galleryCaption}>{image.caption[language]}</p>
-            </div>
+      {galleryEvents.map((event, eventIndex) => (
+        <div key={event.id} className={styles.eventGroup}>
+          <div className={styles.eventHeader}>
+            <h3 className={styles.eventTitle}>{event.title[language]}</h3>
+            <p className={styles.eventDate}>{event.date[language]}</p>
           </div>
-        ))}
-      </div>
 
-      {isModalOpen && selectedImageIndex !== null && (
-        <Modal isOpen={isModalOpen} onClose={closeModal}>
+          <div className={styles.galleryGrid}>
+            {event.images.map((image, imageIndex) => (
+              <div
+                key={image.id}
+                className={styles.galleryItem}
+                onClick={() => openModal(eventIndex, imageIndex)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => e.key === 'Enter' && openModal(eventIndex, imageIndex)}
+                aria-label={`View ${image.caption[language]}`}
+              >
+                <img
+                  src={image.src}
+                  alt={image.caption[language]}
+                  className={styles.galleryImage}
+                  loading="lazy"
+                />
+                <div className={styles.galleryOverlay}>
+                  <p className={styles.galleryCaption}>{image.caption[language]}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+
+      {selectedImage && (
+        <Modal isOpen={true} onClose={closeModal}>
           <div className={styles.modalImageContainer} onKeyDown={handleKeyDown}>
             <button
               className={styles.navButton + ' ' + styles.prevButton}
@@ -84,15 +97,15 @@ const Gallery = () => {
 
             <div className={styles.imageWrapper}>
               <img
-                src={galleryImages[selectedImageIndex].src}
-                alt={galleryImages[selectedImageIndex].caption[language]}
+                src={selectedImage.src}
+                alt={selectedImage.caption[language]}
                 className={styles.modalImage}
               />
               <p className={styles.modalCaption}>
-                {galleryImages[selectedImageIndex].caption[language]}
+                {selectedImage.caption[language]}
               </p>
               <p className={styles.imageCounter}>
-                {selectedImageIndex + 1} / {galleryImages.length}
+                {galleryEvents[selected.eventIndex].title[language]} · {selected.imageIndex + 1} / {selectedImages.length}
               </p>
             </div>
 

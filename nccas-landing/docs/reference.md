@@ -21,7 +21,7 @@ Breakpoints: mobile-first, 768px (tablet), 1024px (desktop), 1280px (large).
 
 **Add a past-event page**: pages are hash-routed (`#/events/<slug>`, see `src/utils/useHashRoute.js`) — no router dependency or host rewrites needed. Create `src/pages/Name.jsx` + `src/styles/Name.module.css`, add its path to `PAST_EVENT_PAGES` in `constants.js` (shows under Events ▸ Past Events in the header), map the path to the component in `PAGES` in `App.jsx`, and add the label under `nav.pastEventPages` in `en.js`/`zh.js`. On sub-pages, header links become `#/<section-id>` and scroll to that home-page section.
 
-**Update gallery**: add photos to `src/assets/images/gallery/`, update `galleryImages.js`. Tip: compress first (TinyPNG), 800x600px, JPG.
+**Update gallery**: photos are grouped by event in `galleryImages.js`. Add WebP files to `src/assets/images/gallery/` and add an event entry (or photos to an existing one) with bilingual titles/captions. Convert every photo to WebP first (~1600px long side, quality ~75); all site images use WebP.
 
 **Change brand colors**: edit CSS variables in `src/styles/index.css`.
 
