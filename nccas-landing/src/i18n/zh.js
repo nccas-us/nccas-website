@@ -26,7 +26,8 @@ const zh = {
   },
   about: {
     title: '关于 NCCAS',
-    description: '北卡华人大联盟（North Carolina Chinese American Society，简称NCCAS）已于2025年11月正式注册成立。',
+    description: '北卡华人大联盟（North Carolina Chinese American Society，简称NCCAS）已于2025年11月正式注册成立，为501(c)(3)非营利组织。',
+    einLabel: '慈善机构编号（EIN）',
     features: [
       { title: '文化活动', description: '通过社区聚会和活动，庆祝中国传统节日、习俗和文化遗产。', icon: '🎊' },
       { title: '社区支持', description: '与三角地区的华人朋友建立联系，结下持久的友谊。', icon: '🤝' },
@@ -389,7 +390,7 @@ const zh = {
     title: '联系我们',
     description: '有问题或想参与我们的活动？我们期待您的来信！填写表格，我们会尽快回复您。',
     emailLabel: '邮箱',
-    locationLabel: '地址',
+    addressLabel: '地址',
     nameLabel: '姓名',
     emailFieldLabel: '邮箱',
     messageLabel: '留言',

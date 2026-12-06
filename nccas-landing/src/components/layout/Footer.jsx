@@ -23,7 +23,7 @@ const Footer = () => {
                   {ORG_INFO.email}
                 </a>
               </li>
-              <li className={styles.footerText}>{ORG_INFO.location}</li>
+              <li className={styles.footerText}>{ORG_INFO.address}</li>
             </ul>
           </div>
 
@@ -34,6 +34,7 @@ const Footer = () => {
             <p className={styles.footerText} style={{ marginTop: '1rem' }}>
               {t.footer.nonprofit}
             </p>
+            <p className={styles.footerText}>EIN: {ORG_INFO.ein}</p>
           </div>
         </div>
 

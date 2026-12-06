@@ -14,7 +14,8 @@ export const ORG_INFO = {
   abbreviation: 'NCCAS',
   tagline: 'Building Community Through Cultural Connections',
   email: 'info.nccas@gmail.com',
-  location: 'Raleigh, North Carolina',
+  address: '113 Brookbank Hill Pl, Cary, NC 27519',
+  ein: '41-2848915',
   mission: 'NCCAS is dedicated to promoting Chinese culture, fostering community connections, and supporting the Chinese American community in North Carolina.',
 };
 

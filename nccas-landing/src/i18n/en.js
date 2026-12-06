@@ -26,7 +26,8 @@ const en = {
   },
   about: {
     title: 'About NCCAS',
-    description: 'The North Carolina Chinese American Society (NCCAS) was officially registered and established in November 2025.',
+    description: 'The North Carolina Chinese American Society (NCCAS) was officially registered and established in November 2025 as a 501(c)(3) nonprofit organization.',
+    einLabel: 'Charity ID (EIN)',
     features: [
       { title: 'Cultural Events', description: 'Celebrate Chinese festivals, traditions, and cultural heritage through community gatherings and events.', icon: '🎊' },
       { title: 'Community Support', description: 'Connect with fellow Chinese Americans and build lasting friendships in the Triangle area.', icon: '🤝' },
@@ -389,7 +390,7 @@ const en = {
     title: 'Get in Touch',
     description: "Have questions or want to get involved? We'd love to hear from you! Fill out the form and we'll get back to you as soon as possible.",
     emailLabel: 'Email',
-    locationLabel: 'Location',
+    addressLabel: 'Address',
     nameLabel: 'Name',
     emailFieldLabel: 'Email',
     messageLabel: 'Message',

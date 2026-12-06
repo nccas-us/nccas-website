@@ -25,9 +25,9 @@ React SPA (Vite) for NCCAS (北卡华人大联盟). Repo: https://github.com/ncc
 
 ## Legal
 
-- 501(c)(3) pending — do NOT mention tax-deductibility
+- 501(c)(3) approved (EIN 41-2848915) — still do NOT mention tax-deductibility unless the user asks
 - Footer must say "NCCAS is a nonprofit organization"
-- Contact: info.nccas@gmail.com
+- Contact: info.nccas@gmail.com · 113 Brookbank Hill Pl, Cary, NC 27519 (`ORG_INFO` in constants.js)
 
 ## Reference
 

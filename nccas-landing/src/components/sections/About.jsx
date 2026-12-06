@@ -1,5 +1,6 @@
 import { useLanguage } from '../../i18n/LanguageContext';
 import Section from '../ui/Section';
+import { ORG_INFO } from '../../utils/constants';
 import styles from '../../styles/About.module.css';
 
 const About = () => {
@@ -11,6 +12,7 @@ const About = () => {
       <div className={styles.aboutHeader}>
         <h2 className={styles.aboutTitle}>{a.title}</h2>
         <p className={styles.aboutDescription}>{a.description}</p>
+        <p className={styles.einLine}>{a.einLabel}: {ORG_INFO.ein}</p>
       </div>
 
       <div className={styles.featuresGrid}>

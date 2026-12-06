@@ -61,8 +61,14 @@ const ContactForm = () => {
               <a href={`mailto:${ORG_INFO.email}`}>{ORG_INFO.email}</a>
             </div>
             <div className={styles.contactItem}>
-              <h4>{t.contact.locationLabel}</h4>
-              <p>{ORG_INFO.location}</p>
+              <h4>{t.contact.addressLabel}</h4>
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ORG_INFO.address)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {ORG_INFO.address}
+              </a>
             </div>
           </div>
         </div>
