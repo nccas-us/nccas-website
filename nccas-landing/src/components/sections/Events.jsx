@@ -1,9 +1,9 @@
 import { useLanguage } from '../../i18n/LanguageContext';
 import Section from '../ui/Section';
 import styles from '../../styles/Events.module.css';
-import pickleballFlyer from '../../assets/images/pickball.png';
+import pickleballFlyer from '../../assets/images/pickleball-2026-flyer.webp';
 import { PICKLEBALL_2026_PATH } from '../../utils/constants';
-import carnival2026Flyer from '../../assets/images/carniva 2026 flyer.jpg';
+import carnival2026Flyer from '../../assets/images/spring-carnival-2026-flyer.webp';
 
 const Events = () => {
   const { t } = useLanguage();
@@ -126,8 +126,8 @@ const Events = () => {
               alt={t.events.flyerAlt}
               className={styles.flyer}
               loading="lazy"
-              width={1279}
-              height={1706}
+              width={1200}
+              height={1600}
             />
           </div>
 

@@ -1,9 +1,9 @@
 import { useLanguage } from '../../i18n/LanguageContext';
 import Section from '../ui/Section';
 import styles from '../../styles/Leadership.module.css';
-import boardPhoto from '../../assets/images/board 2026.jpg';
-import execPhoto1 from '../../assets/images/executive committee1 2026.jpg';
-import execPhoto2 from '../../assets/images/executive committee2 2026.jpg';
+import boardPhoto from '../../assets/images/board-2026.webp';
+import execPhoto1 from '../../assets/images/executive-committee-2026-1.webp';
+import execPhoto2 from '../../assets/images/executive-committee-2026-2.webp';
 
 const Leadership = () => {
   const { t } = useLanguage();

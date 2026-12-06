@@ -232,27 +232,6 @@
   background-color: var(--color-secondary);
 }
 
-/* ── Individual sign-up ───────────────────────── */
-
-.signup {
-  border-top: 1px solid var(--color-gray-medium);
-  padding-top: var(--spacing-sm);
-}
-
-.signupNote {
-  color: var(--color-secondary);
-  font-weight: 700;
-  margin: var(--spacing-xs) 0 0;
-}
-
-.qrCode {
-  width: 160px;
-  height: auto;
-  margin-top: var(--spacing-sm);
-  border-radius: var(--border-radius-sm);
-  box-shadow: var(--shadow-sm);
-}
-
 /* ── Tablet ───────────────────────────────────── */
 
 @media (min-width: 768px) {

@@ -3,7 +3,7 @@ import { Link } from 'react-scroll';
 import { ORG_INFO, PAST_EVENT_PAGES } from '../../utils/constants';
 import { useLanguage } from '../../i18n/LanguageContext';
 import styles from '../../styles/Header.module.css';
-import nccasLogo from '../../assets/images/NCCAS logo Chinese.png';
+import nccasLogo from '../../assets/images/nccas-logo.webp';
 
 const NAV_IDS = ['home', 'about', 'leadership', 'events', 'gallery', 'contact'];
 
