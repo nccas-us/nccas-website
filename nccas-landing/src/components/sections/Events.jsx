@@ -2,7 +2,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import Section from '../ui/Section';
 import styles from '../../styles/Events.module.css';
 import pickleballFlyer from '../../assets/images/pickleball-2026-flyer.webp';
-import { PICKLEBALL_2026_PATH } from '../../utils/constants';
+import { PICKLEBALL_2026_PATH, SPRING_CARNIVAL_2026_PATH } from '../../utils/constants';
 import carnival2026Flyer from '../../assets/images/spring-carnival-2026-flyer.webp';
 
 const Events = () => {
@@ -167,6 +167,9 @@ const Events = () => {
                   </li>
                 ))}
               </ul>
+              <a href={`#${SPRING_CARNIVAL_2026_PATH}`} className={styles.recapButton}>
+                {t.events.recapButton}
+              </a>
             </div>
           </div>
         </article>

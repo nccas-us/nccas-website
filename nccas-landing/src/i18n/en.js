@@ -10,6 +10,7 @@ const en = {
     eventsSubmenu: 'Show Events submenu',
     pastEventPages: {
       pickleball2026: '2026 Pickleball Tournament',
+      springCarnival2026: '2026 Spring Carnival',
     },
   },
   hero: {
@@ -122,6 +123,7 @@ const en = {
     upcomingTitle: 'Upcoming Events',
     pastTitle: 'Past Events',
     stayTuned: 'Stay tuned — new events are coming soon!',
+    recapButton: 'View Full Recap →',
     pickleball: {
       badge: '🏓 Pickleball Tournament 2026',
       eventTitle: '2026 NC Chinese Pickleball Friendship Tournament',
@@ -273,6 +275,109 @@ const en = {
     closing: "The tournament is over, but the training and friendships continue. Building on this year's foundation, organizers are already looking at how to make next year's event even better — keeping hometown teams while adding more ways for players of every level to take part.",
     motto: 'Making friends through pickleball — see you on the court!',
     fullArticle: 'Read the full article (WeChat, in Chinese)',
+  },
+  springCarnivalRecap: {
+    pageTitle: '2026 Spring Carnival Recap — NCCAS',
+    backToEvents: '← Back to Events',
+    badge: '🌸 Event Recap',
+    title: '700+ Neighbors by the Lake: Creativity and Hometown Flavors at the NCCAS Spring Carnival',
+    subtitle: 'NCCAS 2026 Spring Carnival',
+    date: 'May 30, 2026',
+    location: 'Lake Wheeler Park, Raleigh, NC',
+    hosts: 'Hosted by NCCAS · Title sponsor: Xiangbalao (湘巴佬), for the second year in a row',
+    stats: [
+      { value: '700+', label: 'Attendees' },
+      { value: '10+', label: 'Hometown associations' },
+      { value: '38', label: 'Booths' },
+      { value: '2nd', label: 'Annual carnival' },
+    ],
+    intro: "On May 30, more than 700 Chinese Americans from across the Triangle gathered at Lake Wheeler Park for the NCCAS Spring Carnival. Over ten hometown associations set up booths with hometown food, performances, product showcases and fun competitions. With lake breezes, familiar accents, the aroma of good food and plenty of laughter, it was the liveliest early-summer gathering of the Triangle Chinese community — and noticeably bigger than last year's first carnival.",
+    stageTitle: '🎭 On Stage',
+    stage: [
+      {
+        title: 'Journey to the West',
+        text: "The Cary Yangge Team's \"Journey to the West\" carried on last year's excitement, with familiar characters and playful, exaggerated acting that delighted the audience.",
+      },
+      {
+        title: 'The Lonely Shepherd — not so lonely',
+        text: "The Jiangxi association's original piece had the shepherd dancing with Caribbean pirates, Austrian sheep and two men dressed as \"white swans\" — one of the biggest laughs of the day.",
+      },
+      {
+        title: 'Flips and fitness',
+        text: 'NCCAS Fitness Club member Meiling Zhang opened with a flip that wowed the crowd, followed by an upbeat fitness dance led by instructor Judy.',
+      },
+      {
+        title: 'Everyone dances Guozhuang',
+        text: 'NCCAS Arts Director Wei Yu turned the stage into a giant dance class, teaching the Tibetan circle dance as the crowd formed lines and circles to follow along — two rounds were not enough.',
+      },
+      {
+        title: 'Xiangxi Door-Blocking Wine',
+        text: 'The Hunan association brought rich Miao-style flavor plus some humorous audience interaction that had the whole crowd laughing.',
+      },
+      {
+        title: 'Friends from Greensboro',
+        text: 'Besides local Triangle groups, a team from Greensboro — nearly two hours away — performed two polished dances that left a strong impression.',
+      },
+    ],
+    stageNote: 'Hosts Weini, Sherry, Annie Meng and Mindy, with young co-host Jingyi Fu, kept the three-part program running right on schedule.',
+    foodTitle: '🍜 A Thousand-Family Feast',
+    foodIntro: 'The food area was the heart of the carnival. Northeast, Henan, Northwest, Hubei, Jiangxi, Zhejiang, Anhui, Beijing-Tianjin-Hebei and other associations brought hometown specialties — different accents and flavors meeting by the lake, warming both stomach and heart.',
+    food: [
+      "Hunan's signature stinky tofu",
+      'Delicate Cantonese dim sum',
+      "Southwest's rice wine and mango pomelo sago — many came back for seconds",
+      "Jiangsu's watermelon juice, the day's most popular drink",
+      "Hubei's first-ever whole roast lamb — the first one sold out almost instantly, and the second was paraded around the grounds before serving",
+    ],
+    boothsTitle: '🏪 38 Booths',
+    booths: 'Cary Town Council member Bella Huang noted that there were 38 booths in all — more product showcases, business services and community displays than last year. Title sponsor Xiangbalao (湘巴佬), back for a second year, introduced its installation and repair services; the Triangle AI Association made its debut with interactive robotics models that drew kids and parents; and community service providers offered visa and notary help.',
+    gamesTitle: '🏆 Games & Competitions',
+    games: [
+      {
+        title: 'Dry-land dragon boat',
+        text: 'A perennial favorite for adults and kids alike — stepping in rhythm and shouting together, with teamwork and laughter mattering more than winning.',
+      },
+      {
+        title: 'Tug-of-war',
+        text: 'Veteran teams from Northeast, Henan and Hunan brought the heat as cheers rang out from the sidelines.',
+      },
+      {
+        title: 'New this year: Together Ball-Bouncing',
+        text: 'A team game that looks simple but tests coordination, rhythm and patience. The well-prepared four-person Anhui team took the win.',
+      },
+      {
+        title: 'A West Point cadet joins in',
+        text: "Wanying Wang, a West Point cadet home for the summer, came with her parents, joined the Northeast team on the spot and became a mainstay — helping the Northeast–Zhejiang–Guangdong team win the women's tug-of-war.",
+      },
+    ],
+    quotesTitle: '💬 In Their Words',
+    quotes: [
+      {
+        text: 'Today was wonderful and lively — booths filled a full circle and the parking lot was packed. The food pickup area was orderly, exactly as planned; no one waited in line more than five minutes.',
+        author: 'Bing Li, NCCAS President',
+      },
+      {
+        text: 'Under his outstanding leadership, our sports program was once again the hottest part of the day!',
+        author: 'Bing Li, thanking Sports Director Jiazhu Hu',
+      },
+      {
+        text: "We started from zero, and with every event we are learning and growing fast. I'm so glad we have a group of caring friends to do this with — it's hard work, but a lot of fun.",
+        author: 'Bing Li, NCCAS President',
+      },
+    ],
+    photosTitle: '📸 Photos',
+    volunteersTitle: '🙌 Volunteers Behind the Scenes',
+    volunteersIntro: 'An event for more than 700 people runs on volunteers. Special thanks to:',
+    volunteers: [
+      'NCCAS Chairman and Guangdong association president Hui Hu, who ran the Guangdong booth while also serving as lead photographer.',
+      'Logistics Director Shunhong Hou and team, who handled the heaviest and most complex work and kept the grounds orderly.',
+      'Vice President Zhenrong Wen, who coordinated preparations and staffed the NCCAS booth.',
+      'Vice President Wenzhi Li, who covered everything from tickets to promotion — on two hours of sleep the night before.',
+      'Rong Guo and Bella Huang for promotion, Haihui Huang for signage (fresh off a flight from China), and Xiaoqing Chang\'s check-in team.',
+      'The arts team — Wei Yu, Mindy and Annie — and hosts Weini, Sherry and Jingyi Fu.',
+    ],
+    closing: 'From the stage to the food stalls, from the tug-of-war field to the logistics tent, the Spring Carnival was more than food and fun — it showed the strength of the Triangle Chinese community. For people far from home, it offered a lively, warm place to feel at home in North Carolina.',
+    motto: 'See you at the next carnival!',
   },
   gallery: {
     title: 'Event Gallery',

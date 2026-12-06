@@ -1,56 +1,19 @@
-import { useEffect } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import Section from '../components/ui/Section';
-import { getGalleryEvent } from '../assets/data/galleryImages';
-import styles from '../styles/PickleballRecap.module.css';
+import { useRecapPage } from '../utils/useRecapPage';
+import { RecapHero, RecapStats, RecapStories, RecapQuotes, RecapPhotos } from './RecapParts';
+import styles from '../styles/EventRecap.module.css';
 
 const PickleballRecap = () => {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const r = t.pickleballRecap;
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = r.pageTitle;
-    return () => {
-      document.title = previousTitle;
-    };
-  }, [r.pageTitle]);
+  useRecapPage(r.pageTitle);
 
   return (
     <>
-      {/* Header band */}
-      <section className={styles.hero}>
-        <div className="container">
-          <a href="#/past-events" className={styles.backLink}>{r.backToEvents}</a>
-          <div className={styles.badge}>{r.badge}</div>
-          <h1 className={styles.title}>{r.title}</h1>
-          <p className={styles.subtitle}>{r.subtitle}</p>
-          <ul className={styles.metaList}>
-            <li>📅 {r.date}</li>
-            <li>📍 {r.location}</li>
-            <li>🤝 {r.hosts}</li>
-          </ul>
-        </div>
-      </section>
-
-      {/* Key numbers + intro */}
-      <Section background="white">
-        <div className={styles.narrow}>
-          <ul className={styles.statsGrid}>
-            {r.stats.map((stat) => (
-              <li key={stat.label} className={styles.statCard}>
-                <span className={styles.statValue}>{stat.value}</span>
-                <span className={styles.statLabel}>{stat.label}</span>
-              </li>
-            ))}
-          </ul>
-          <p className={styles.paragraph}>{r.intro}</p>
-        </div>
-      </Section>
+      <RecapHero r={r} />
+      <RecapStats stats={r.stats} intro={r.intro} />
 
       {/* Results */}
       <Section background="light">
@@ -101,47 +64,9 @@ const PickleballRecap = () => {
         </div>
       </Section>
 
-      {/* Highlights */}
-      <Section background="light">
-        <div className={styles.narrow}>
-          <h2 className={styles.sectionTitle}>{r.highlightsTitle}</h2>
-          {r.highlights.map((item) => (
-            <article key={item.title} className={styles.highlight}>
-              <h3 className={styles.highlightTitle}>{item.title}</h3>
-              <p className={styles.paragraph}>{item.text}</p>
-            </article>
-          ))}
-        </div>
-      </Section>
-
-      {/* Quotes */}
-      <Section background="white">
-        <div className={styles.narrow}>
-          <h2 className={styles.sectionTitle}>{r.quotesTitle}</h2>
-          {r.quotes.map((quote) => (
-            <figure key={quote.author} className={styles.quote}>
-              <blockquote>{quote.text}</blockquote>
-              <figcaption>— {quote.author}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </Section>
-
-      {/* Photos */}
-      <Section background="light">
-        <h2 className={styles.sectionTitle}>{r.photosTitle}</h2>
-        <div className={styles.photoGrid}>
-          {getGalleryEvent('pickleball-2026').images.map((image) => (
-            <img
-              key={image.id}
-              src={image.src}
-              alt={image.caption[language]}
-              className={styles.photo}
-              loading="lazy"
-            />
-          ))}
-        </div>
-      </Section>
+      <RecapStories title={r.highlightsTitle} items={r.highlights} />
+      <RecapQuotes title={r.quotesTitle} quotes={r.quotes} />
+      <RecapPhotos title={r.photosTitle} galleryEventId="pickleball-2026" />
 
       {/* Thanks + closing */}
       <Section background="white">
