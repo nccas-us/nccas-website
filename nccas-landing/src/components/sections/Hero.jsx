@@ -1,5 +1,6 @@
 import { Link } from 'react-scroll';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { PICKLEBALL_2026_PATH } from '../../utils/constants';
 import styles from '../../styles/Hero.module.css';
 
 const Hero = () => {
@@ -18,11 +19,11 @@ const Hero = () => {
           <p className={styles.heroTagline}>
             {t.hero.tagline}
           </p>
-          <Link to="events" smooth={true} duration={500} offset={-70} className={styles.eventBanner}>
+          <a href={`#${PICKLEBALL_2026_PATH}`} className={styles.eventBanner}>
             <span className={styles.eventBannerLabel}>{t.hero.eventBannerLabel}</span>
             <span className={styles.eventBannerTitle}>{t.hero.eventTitle}</span>
             <span className={styles.eventBannerInfo}>📅 {t.hero.eventDate} · 📍 {t.hero.eventLocation}</span>
-          </Link>
+          </a>
 
           <div className={styles.heroButtons}>
             <Link to="about" smooth={true} duration={500} offset={-70} className={styles.heroBtn + ' ' + styles.heroBtnPrimary}>

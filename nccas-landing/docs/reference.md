@@ -19,6 +19,8 @@ Breakpoints: mobile-first, 768px (tablet), 1024px (desktop), 1280px (large).
 
 **Update events**: edit JSX in `Events.jsx` directly. Swap flyer by replacing image file and updating import. Hero event banner is in `Hero.jsx` `.eventBanner`.
 
+**Add a past-event page**: pages are hash-routed (`#/events/<slug>`, see `src/utils/useHashRoute.js`) — no router dependency or host rewrites needed. Create `src/pages/Name.jsx` + `src/styles/Name.module.css`, add its path to `PAST_EVENT_PAGES` in `constants.js` (shows under Events ▸ Past Events in the header), map the path to the component in `PAGES` in `App.jsx`, and add the label under `nav.pastEventPages` in `en.js`/`zh.js`. On sub-pages, header links become `#/<section-id>` and scroll to that home-page section.
+
 **Update gallery**: add photos to `src/assets/images/gallery/`, update `galleryImages.js`. Tip: compress first (TinyPNG), 800x600px, JPG.
 
 **Change brand colors**: edit CSS variables in `src/styles/index.css`.

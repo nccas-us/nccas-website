@@ -102,6 +102,89 @@
   width: 100%;
 }
 
+/* Events dropdown (Events ▸ Past Events ▸ event pages) */
+.dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.dropdownToggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-gray-dark);
+  font-size: var(--font-size-sm);
+  line-height: 1;
+  padding: 4px;
+  transition: color var(--transition-fast);
+}
+
+.dropdownToggle:hover,
+.dropdownOpen .dropdownToggle {
+  color: var(--color-primary);
+}
+
+/* Padding-top bridges the gap so the menu stays open while the pointer moves into it */
+.dropdownMenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding-top: var(--spacing-sm);
+  z-index: var(--z-dropdown);
+}
+
+.dropdown:hover .dropdownMenu,
+.dropdownOpen .dropdownMenu {
+  display: block;
+}
+
+.dropdownMenu > .dropdownList {
+  background-color: var(--color-white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+  border-top: 3px solid var(--color-primary);
+  padding: var(--spacing-xs) 0;
+  min-width: 240px;
+}
+
+.dropdownList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dropdownLink {
+  display: block;
+  padding: 10px var(--spacing-sm);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  color: var(--color-gray-dark);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.dropdownLink:hover,
+.dropdownLink:focus-visible {
+  background-color: var(--color-gray-light);
+  color: var(--color-primary);
+}
+
+.dropdownSubLink {
+  padding-left: calc(var(--spacing-sm) + 20px);
+  font-size: var(--font-size-sm);
+}
+
+.dropdownSubLink::before {
+  content: '› ';
+  color: var(--color-primary);
+}
+
 /* Language Toggle */
 .langToggle {
   background: none;
@@ -181,6 +264,7 @@
 
 .mobileNavOpen {
   max-height: calc(100vh - var(--header-height));
+  overflow-y: auto;
 }
 
 .mobileNavList {
@@ -204,6 +288,25 @@
   background-color: var(--color-gray-light);
   color: var(--color-primary);
   border-left-color: var(--color-primary);
+}
+
+.mobileSubList {
+  list-style: none;
+}
+
+.mobileNavSubLink {
+  padding-left: calc(var(--spacing-md) + 20px);
+  font-size: var(--font-size-base);
+}
+
+.mobileNavSubSubLink {
+  padding-left: calc(var(--spacing-md) + 40px);
+  font-size: var(--font-size-base);
+}
+
+.mobileNavSubSubLink::before {
+  content: '› ';
+  color: var(--color-primary);
 }
 
 /* Tablet and up: Show desktop nav */

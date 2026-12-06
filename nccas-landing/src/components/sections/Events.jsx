@@ -2,6 +2,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import Section from '../ui/Section';
 import styles from '../../styles/Events.module.css';
 import pickleballFlyer from '../../assets/images/pickball.png';
+import { PICKLEBALL_2026_PATH } from '../../utils/constants';
 import carnival2026Flyer from '../../assets/images/carniva 2026 flyer.jpg';
 
 const Events = () => {
@@ -22,7 +23,7 @@ const Events = () => {
       </div>
 
       {/* Past Events */}
-      <div className={styles.sectionGroup}>
+      <div className={styles.sectionGroup} id="past-events">
         <h3 className={styles.sectionTitle}>{t.events.pastTitle}</h3>
 
         <article className={styles.eventCard}>
@@ -70,6 +71,20 @@ const Events = () => {
                   </li>
                 ))}
               </ul>
+            </div>
+
+            <div className={styles.highlights}>
+              <h4 className={styles.highlightsTitle}>{pb.resultsTitle}</h4>
+              <ul className={styles.highlightsList}>
+                {pb.results.map((item, i) => (
+                  <li key={i} className={styles.highlightItem}>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <a href={`#${PICKLEBALL_2026_PATH}`} className={styles.recapButton}>
+                {pb.recapButton}
+              </a>
             </div>
 
             <div className={styles.documents}>

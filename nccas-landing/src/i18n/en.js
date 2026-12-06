@@ -6,6 +6,11 @@ const en = {
     events: 'Events',
     gallery: 'Gallery',
     contact: 'Contact',
+    pastEvents: 'Past Events',
+    eventsSubmenu: 'Show Events submenu',
+    pastEventPages: {
+      pickleball2026: '2026 Pickleball Tournament',
+    },
   },
   hero: {
     orgName: 'North Carolina Chinese American Society',
@@ -141,6 +146,14 @@ const en = {
       reportTitle: '📰 Tournament Report',
       reportLabel: 'Read the full recap & results (WeChat article)',
       reportUrl: 'https://mp.weixin.qq.com/s/xOoi4AX2VuYiS9bzEa0ESw',
+      resultsTitle: '🏆 Results',
+      results: [
+        '🥇 Champion: Fujian',
+        '🥈 Runner-up: Southwest',
+        '🥉 Third place: Zhejiang',
+        '🏅 Best Team Organization: Jianghu, Beijing, Jiangxi',
+      ],
+      recapButton: 'View Full Recap →',
     },
     badge: '🌸 Spring Carnival 2026',
     eventSubtitle: 'NCCAS 2026 Spring Carnival Grand Opening',
@@ -161,6 +174,105 @@ const en = {
       'Multicultural and traditional exhibitions',
       'Hometown flavors & shared cuisine',
     ],
+  },
+  pickleballRecap: {
+    pageTitle: '2026 Pickleball Tournament Recap — NCCAS',
+    backToEvents: '← Back to Events',
+    badge: '🏆 Event Recap',
+    title: 'Nearly 200 Players, Hundreds Involved: The First NC Chinese Pickleball Friendship Tournament',
+    subtitle: '2026 NC Chinese Cozyla Pickleball Friendship Tournament',
+    date: 'November 14–15, 2026',
+    location: 'Sanderford Road Park, Raleigh, NC',
+    hosts: 'Co-hosted by NCCAS & the Carolina Asian Pickleball & Tennis Association (CAPTA) · Title sponsor: Cozyla',
+    stats: [
+      { value: '14', label: 'Teams' },
+      { value: '~200', label: 'Players' },
+      { value: '~500', label: 'People involved' },
+      { value: '7', label: 'Months of preparation' },
+    ],
+    intro: 'Over two days, 14 teams organized by hometown associations competed at Sanderford Road Park. From April to November — team training, cross-team exchanges, the tournament and related events — about 500 people took part. Many Chinese American residents who had never played pickleball before started learning and training with their hometown associations, and made exercise a habit.',
+    resultsTitle: '🏆 Results',
+    podium: [
+      { medal: '🥇', place: 'Champion', team: 'Fujian' },
+      { medal: '🥈', place: 'Runner-up', team: 'Southwest' },
+      { medal: '🥉', place: 'Third Place', team: 'Zhejiang' },
+    ],
+    awards: [
+      { title: 'Best Team Organization Award', winners: 'Jianghu, Beijing, Jiangxi' },
+      { title: 'Outstanding Contribution Award', winners: 'Ying Qu ("Ququ"), Deputy Director of NCCAS Sports' },
+    ],
+    resultsNote: "Cary Town Council member Bella Huang presented the championship awards. There was no cash prize for the top three teams. The Best Team Organization Award was scored on each team's pre-tournament training, cross-team practice, promotion and community engagement — rewarding teams that brought in newcomers, not just strong players.",
+    formatTitle: '📋 Tournament Format',
+    format: [
+      'Day 1 (Nov 14): 14 teams in two groups of seven played a round robin. The top four in each group advanced.',
+      'Day 2 (Nov 15): Quarterfinals, semifinals, the third-place match and the final, plus an all-star exhibition.',
+      "Each team match had five doubles games — two men's, two mixed and one women's. Each player could play only one game per match, and the team winning more games won the match.",
+    ],
+    groupsTitle: 'Groups',
+    groups: [
+      { name: 'Group A', teams: 'Fujian, Sihai, Jiangxi, Northeast, Northwest, Liangguang, Southwest' },
+      { name: 'Group B', teams: 'Zhejiang, Hunan, Jianghu 2, Beijing, Luyu, Shanghai, Jianghu' },
+    ],
+    quarterfinalistsTitle: 'Quarterfinalists',
+    quarterfinalists: 'Fujian, Southwest, Liangguang, Sihai, Zhejiang, Luyu, Jianghu, Beijing',
+    highlightsTitle: '✨ Highlights',
+    highlights: [
+      {
+        title: 'Community first, competition second',
+        text: 'From the start, the organizing committee set three goals: promote community exchange, popularize pickleball, and encourage beginner and intermediate players to take part. Teams were built around hometown associations so residents of every age and experience level could train and compete together.',
+      },
+      {
+        title: 'Southwest: the dark horse',
+        text: 'Before the tournament, only 3 of 32 prediction entries picked Southwest to finish second — and they made it all the way to the final. Zhejiang, the favorite with 22 of 32 votes (68.8%), took third. Champion Fujian, unbeaten in group play, had just 4 votes.',
+      },
+      {
+        title: 'Ages 17 to 71 on the same court',
+        text: 'The Northwest team ranged in age from 17 to 71, and most players were new to the sport. The results were not what they hoped for, but teammates encouraged and supported one another throughout.',
+      },
+      {
+        title: 'From a handful of beginners to two teams',
+        text: 'Jianghu began with a few Hubei players who had barely played and a Jiangsu group of only three. By joining forces they grew to more than 50 people and fielded two teams — one reached the quarterfinals, and the club won a Best Team Organization Award.',
+      },
+      {
+        title: 'Seven months of volunteer work',
+        text: 'Preparation began in April: team formation, rules, training sessions, scoring systems, venue permits, insurance and logistics. NCCAS Sports Director Jiazhu Hu and Deputy Director Ying Qu led the effort with dozens of volunteers. At the awards ceremony, Hu presented Qu with a 3D-printed trophy for outstanding contribution.',
+      },
+    ],
+    quotesTitle: '💬 In Their Words',
+    quotes: [
+      {
+        text: 'The true meaning of the competition is making friends through the game. Beyond winning or losing, getting to know everyone and enjoying the competition is what matters most.',
+        author: 'Sophia Huang, Captain, Fujian (Champion)',
+      },
+      {
+        text: 'We are a community event first, and a competition second.',
+        author: 'Jiazhu Hu, NCCAS Sports Director and lead organizer',
+      },
+      {
+        text: 'Skills can be practiced and results can improve over time, but team spirit and friendship like this are the rarest things of all.',
+        author: 'Captain, Northwest team',
+      },
+      {
+        text: 'Even friends who used to sleep in have started getting up early to exercise.',
+        author: 'Bing Li, NCCAS President',
+      },
+      {
+        text: "One of the best pickleball events I've been to. What impressed me most was the strong sense of community — the whole weekend was far more than just a pickleball tournament.",
+        author: 'Kirk, Jiangxi team',
+      },
+    ],
+    photosTitle: '📸 Photos',
+    thanksTitle: '🙏 Thank You',
+    thanksIntro: 'The tournament was made possible by:',
+    thanks: [
+      'Title sponsor Cozyla, food sponsor Good Harvest (大丰收鱼庄), and Insight RZ Tax and Accounting (Mingjun Zhu CPA, PLLC), sponsor of the prediction contest.',
+      'The NC Chinese Photography Association (NCCPA), whose members photographed both days.',
+      'Zhejiang team manager Patrick, who helped draft the rules, and Stanley of Liangguang and other experienced players for their suggestions.',
+      'Hometown association leaders, team captains and managers, dozens of volunteers, and every player, family member and spectator.',
+    ],
+    closing: "The tournament is over, but the training and friendships continue. Building on this year's foundation, organizers are already looking at how to make next year's event even better — keeping hometown teams while adding more ways for players of every level to take part.",
+    motto: 'Making friends through pickleball — see you on the court!',
+    fullArticle: 'Read the full article (WeChat, in Chinese)',
   },
   gallery: {
     title: 'Event Gallery',

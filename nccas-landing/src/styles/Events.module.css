@@ -214,6 +214,24 @@
   text-decoration: underline;
 }
 
+/* ── Recap button ─────────────────────────────── */
+
+.recapButton {
+  display: inline-block;
+  margin-top: var(--spacing-sm);
+  padding: 10px 20px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--border-radius);
+  transition: background-color var(--transition-fast);
+}
+
+.recapButton:hover {
+  background-color: var(--color-secondary);
+}
+
 /* ── Individual sign-up ───────────────────────── */
 
 .signup {

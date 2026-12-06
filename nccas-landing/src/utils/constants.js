@@ -26,6 +26,14 @@ export const NAV_LINKS = [
   { id: 'contact', label: 'Contact' },
 ];
 
+// Hash-routed pages (see src/utils/useHashRoute.js)
+export const PICKLEBALL_2026_PATH = '/events/pickleball-2026';
+
+// Events ▸ Past Events submenu — labels live in i18n under nav.pastEventPages[key]
+export const PAST_EVENT_PAGES = [
+  { key: 'pickleball2026', path: PICKLEBALL_2026_PATH },
+];
+
 export const SOCIAL_LINKS = {
   facebook: '#',
   wechat: '#',
