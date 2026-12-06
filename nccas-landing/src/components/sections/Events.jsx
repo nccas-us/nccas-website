@@ -3,7 +3,6 @@ import Section from '../ui/Section';
 import styles from '../../styles/Events.module.css';
 import pickleballFlyer from '../../assets/images/pickball.png';
 import carnival2026Flyer from '../../assets/images/carniva 2026 flyer.jpg';
-import ququQrCode from '../../assets/images/qrcode-ququ.jpg';
 
 const Events = () => {
   const { t } = useLanguage();
@@ -19,6 +18,12 @@ const Events = () => {
       {/* Upcoming Events */}
       <div className={styles.sectionGroup}>
         <h3 className={styles.sectionTitle}>{t.events.upcomingTitle}</h3>
+        <p className={styles.stayTuned}>{t.events.stayTuned}</p>
+      </div>
+
+      {/* Past Events */}
+      <div className={styles.sectionGroup}>
+        <h3 className={styles.sectionTitle}>{t.events.pastTitle}</h3>
 
         <article className={styles.eventCard}>
           <div className={styles.flyerWrapper}>
@@ -40,10 +45,6 @@ const Events = () => {
               <li className={styles.metaItem}>
                 <span className={styles.metaIcon}>📅</span>
                 <span><strong>{pb.date}</strong></span>
-              </li>
-              <li className={styles.metaItem}>
-                <span className={styles.metaIcon}>🌧️</span>
-                <span>{pb.rainDate}</span>
               </li>
               <li className={styles.metaItem}>
                 <span className={styles.metaIcon}>📍</span>
@@ -89,24 +90,19 @@ const Events = () => {
               </ul>
             </div>
 
-            <div className={styles.signup}>
-              <h4 className={styles.highlightsTitle}>{pb.signupTitle}</h4>
-              <p className={styles.description}>{pb.signupText}</p>
-              <p className={styles.signupNote}>{pb.signupNote}</p>
-              <img
-                src={ququQrCode}
-                alt={pb.qrCodeAlt}
-                className={styles.qrCode}
-                loading="lazy"
-              />
+            <div className={styles.documents}>
+              <h4 className={styles.highlightsTitle}>{pb.reportTitle}</h4>
+              <a
+                href={pb.reportUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.documentLink}
+              >
+                📰 {pb.reportLabel}
+              </a>
             </div>
           </div>
         </article>
-      </div>
-
-      {/* Past Events */}
-      <div className={styles.sectionGroup}>
-        <h3 className={styles.sectionTitle}>{t.events.pastTitle}</h3>
 
         <article className={styles.eventCard}>
           <div className={styles.flyerWrapper}>

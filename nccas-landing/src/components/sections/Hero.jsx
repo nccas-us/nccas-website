@@ -19,7 +19,7 @@ const Hero = () => {
             {t.hero.tagline}
           </p>
           <Link to="events" smooth={true} duration={500} offset={-70} className={styles.eventBanner}>
-            <span className={styles.eventBannerLabel}>{t.hero.upcomingEvent}</span>
+            <span className={styles.eventBannerLabel}>{t.hero.eventBannerLabel}</span>
             <span className={styles.eventBannerTitle}>{t.hero.eventTitle}</span>
             <span className={styles.eventBannerInfo}>📅 {t.hero.eventDate} · 📍 {t.hero.eventLocation}</span>
           </Link>

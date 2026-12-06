@@ -8,7 +8,7 @@ import styles from '../../styles/Gallery.module.css';
 const Gallery = () => {
   const [selectedImageIndex, setSelectedImageIndex] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const openModal = (index) => {
     setSelectedImageIndex(index);
@@ -56,16 +56,16 @@ const Gallery = () => {
             role="button"
             tabIndex={0}
             onKeyDown={(e) => e.key === 'Enter' && openModal(index)}
-            aria-label={`View ${image.alt}`}
+            aria-label={`View ${image.caption[language]}`}
           >
             <img
               src={image.src}
-              alt={image.alt}
+              alt={image.caption[language]}
               className={styles.galleryImage}
               loading="lazy"
             />
             <div className={styles.galleryOverlay}>
-              <p className={styles.galleryCaption}>{image.caption}</p>
+              <p className={styles.galleryCaption}>{image.caption[language]}</p>
             </div>
           </div>
         ))}
@@ -85,11 +85,11 @@ const Gallery = () => {
             <div className={styles.imageWrapper}>
               <img
                 src={galleryImages[selectedImageIndex].src}
-                alt={galleryImages[selectedImageIndex].alt}
+                alt={galleryImages[selectedImageIndex].caption[language]}
                 className={styles.modalImage}
               />
               <p className={styles.modalCaption}>
-                {galleryImages[selectedImageIndex].caption}
+                {galleryImages[selectedImageIndex].caption[language]}
               </p>
               <p className={styles.imageCounter}>
                 {selectedImageIndex + 1} / {galleryImages.length}
