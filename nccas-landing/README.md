@@ -7,7 +7,7 @@ A modern, responsive React landing page for the North Carolina Chinese American 
 - Responsive design optimized for mobile, tablet, and desktop (320px - 1920px)
 - Sticky header with smooth scrolling navigation
 - Interactive photo gallery with modal lightbox
-- Contact form with validation (React Hook Form + FormSpree)
+- Sponsor section and email contact links
 - Mobile-first with hamburger menu
 - NCCAS brand colors: Red #C8102E, Navy #002868, Gold #FFD700
 - Semantic HTML, keyboard navigation, ARIA labels
@@ -26,8 +26,7 @@ Visit http://localhost:5173/
 - **Build**: Vite
 - **Framework**: React 18
 - **Styling**: CSS Modules
-- **Forms**: React Hook Form + FormSpree
-- **Navigation**: React Scroll
+- **Navigation**: hash routes (`src/App.jsx`)
 
 ## Project Structure
 
@@ -35,7 +34,7 @@ Visit http://localhost:5173/
 src/
 ├── components/
 │   ├── layout/      # Header, Footer, Layout
-│   ├── sections/    # Hero, About, Events, Gallery, ContactForm
+│   ├── sections/    # Hero, Sponsors, About, Leadership, Events, Gallery
 │   └── ui/          # Button, Modal, Section
 ├── styles/          # CSS Modules (one per component)
 ├── assets/          # Images and data
@@ -48,7 +47,7 @@ src/
 
 - **Org info & colors**: `src/utils/constants.js`
 - **Gallery photos**: `src/assets/data/galleryImages.js`
-- **Contact form**: replace `YOUR_FORM_ID` in `src/components/sections/ContactForm.jsx`
+- **Sponsors**: `src/assets/data/sponsors.js`
 - **CSS variables**: `src/styles/index.css`
 
 ## Deployment

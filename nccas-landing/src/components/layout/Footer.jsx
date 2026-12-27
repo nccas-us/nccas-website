@@ -1,6 +1,9 @@
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ORG_INFO } from '../../utils/constants';
+import HashLink from '../ui/HashLink';
 import styles from '../../styles/Footer.module.css';
+
+const QUICK_LINKS = ['about', 'leadership', 'events', 'gallery', 'sponsors'];
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -13,6 +16,17 @@ const Footer = () => {
           <div className={styles.footerSection}>
             <h3 className={styles.footerHeading}>{ORG_INFO.abbreviation}</h3>
             <p className={styles.footerText}>{t.footer.mission}</p>
+          </div>
+
+          <div className={styles.footerSection}>
+            <h4 className={styles.footerHeading}>{t.footer.quickLinks}</h4>
+            <ul className={styles.contactList}>
+              {QUICK_LINKS.map((id) => (
+                <li key={id}>
+                  <HashLink to={`/${id}`} className={styles.footerLink}>{t.nav[id]}</HashLink>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className={styles.footerSection}>

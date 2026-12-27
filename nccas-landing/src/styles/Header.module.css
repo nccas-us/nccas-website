@@ -310,17 +310,8 @@
   color: var(--color-primary);
 }
 
-/* Tablet and up: Show desktop nav */
+/* Tablet and up: Larger logo */
 @media (min-width: 768px) {
-  .desktopNav {
-    display: block;
-  }
-
-  .mobileActions,
-  .mobileNav {
-    display: none;
-  }
-
   .logoImage {
     height: 52px;
     width: 52px;
@@ -335,10 +326,26 @@
   }
 }
 
-/* Desktop: Larger spacing */
+/* Desktop: Show desktop nav */
 @media (min-width: 1024px) {
+  .desktopNav {
+    display: block;
+  }
+
+  .mobileActions,
+  .mobileNav {
+    display: none;
+  }
+
   .navList {
-    gap: var(--spacing-lg);
+    gap: 1.5rem;
+  }
+}
+
+/* Large desktop: Larger spacing */
+@media (min-width: 1280px) {
+  .navList {
+    gap: 2.5rem;
   }
 
   .navLink {

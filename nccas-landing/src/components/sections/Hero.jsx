@@ -1,42 +1,63 @@
-import { Link } from 'react-scroll';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { NEW_YEAR_GALA_2027_TICKETS_URL } from '../../utils/constants';
+import {
+  mailtoLink,
+  NEW_YEAR_GALA_2026_PATH,
+  NEW_YEAR_GALA_2027,
+  NEW_YEAR_GALA_2027_TICKETS_URL,
+} from '../../utils/constants';
+import HashLink from '../ui/HashLink';
+import Countdown from './Countdown';
+import galaPoster from '../../assets/images/new-year-gala-2027-flyer.webp';
 import styles from '../../styles/Hero.module.css';
 
 const Hero = () => {
   const { t } = useLanguage();
+  const h = t.hero;
 
   return (
-    <section id="home" className={styles.hero}>
-      <div className={`container ${styles.heroContainer}`}>
+    <section className={styles.hero}>
+      <div className={`container ${styles.heroGrid}`}>
         <div className={styles.heroContent}>
-          <h1 className={styles.heroTitle}>
-            {t.hero.orgName}
-          </h1>
-          <p className={styles.heroSubtitle}>
-            {t.hero.orgNameChinese}
-          </p>
-          <p className={styles.heroTagline}>
-            {t.hero.tagline}
-          </p>
-          <a
-            href={NEW_YEAR_GALA_2027_TICKETS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.eventBanner}
-          >
-            <span className={styles.eventBannerLabel}>{t.hero.eventBannerLabel}</span>
-            <span className={styles.eventBannerTitle}>{t.hero.eventTitle}</span>
-            <span className={styles.eventBannerInfo}>📅 {t.hero.eventDate} · 📍 {t.hero.eventLocation}</span>
-          </a>
+          <p className={styles.pill}>{h.pill}</p>
+          <h1 className={styles.heroTitle}>{h.orgName}</h1>
+          <p className={styles.heroSubtitle}>{h.orgNameChinese}</p>
+          <p className={styles.heroTagline}>{h.tagline}</p>
+
+          <div className={styles.eventInfo}>
+            <p className={styles.eventName}>{h.eventTitle}</p>
+            <p>{h.eventDate} · {h.eventTime}</p>
+            <p>{h.eventLocation}</p>
+          </div>
 
           <div className={styles.heroButtons}>
-            <Link to="about" smooth={true} duration={500} offset={-70} className={styles.heroBtn + ' ' + styles.heroBtnPrimary}>
-              {t.hero.learnMore}
-            </Link>
-            <Link to="contact" smooth={true} duration={500} offset={-70} className={styles.heroBtn + ' ' + styles.heroBtnOutline}>
-              {t.hero.getInTouch}
-            </Link>
+            <a
+              href={NEW_YEAR_GALA_2027_TICKETS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${styles.heroBtn} ${styles.heroBtnPrimary}`}
+            >
+              {h.ticketsButton}
+            </a>
+            <a href={mailtoLink(t.home.sponsorSubject)} className={`${styles.heroBtn} ${styles.heroBtnOutline}`}>
+              {h.sponsorButton}
+            </a>
+            <HashLink to={NEW_YEAR_GALA_2026_PATH} className={styles.heroLink}>
+              {h.lastGalaLink}
+            </HashLink>
+          </div>
+        </div>
+
+        <div className={styles.eventCard}>
+          <HashLink to="/new-year-gala-2027" className={styles.poster}>
+            <img src={galaPoster} alt={t.events.newYearGala.flyerAlt} width={683} height={1024} />
+            <span className={styles.posterCaption}>
+              <span className={styles.posterLabel}>{h.cardLabel}</span>
+              <span className={styles.posterTitle}>{h.cardTitle}</span>
+            </span>
+          </HashLink>
+          <div className={styles.cardBody}>
+            <p className={styles.cardMeta}>{h.cardMeta}</p>
+            <Countdown start={NEW_YEAR_GALA_2027.start} end={NEW_YEAR_GALA_2027.end} labels={h.countdown} />
           </div>
         </div>
       </div>

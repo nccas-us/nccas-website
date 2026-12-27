@@ -1,25 +1,13 @@
 import { useState } from 'react';
-import { Link } from 'react-scroll';
 import { ORG_INFO, PAST_EVENT_PAGES, UPCOMING_EVENTS } from '../../utils/constants';
 import { useLanguage } from '../../i18n/LanguageContext';
+import HashLink from '../ui/HashLink';
 import styles from '../../styles/Header.module.css';
 import nccasLogo from '../../assets/images/nccas-logo.webp';
 
-const NAV_IDS = ['home', 'about', 'leadership', 'events', 'gallery', 'contact'];
+const NAV_IDS = ['home', 'about', 'leadership', 'events', 'gallery', 'sponsors', 'contact'];
 
-// Scrolls to a home-page section; on sub-pages it links back to the home page at that section
-const SectionLink = ({ to, isHome, className, onClick, children, ...scrollProps }) =>
-  isHome ? (
-    <Link to={to} smooth={true} duration={500} className={className} onClick={onClick} {...scrollProps}>
-      {children}
-    </Link>
-  ) : (
-    <a href={`#/${to}`} className={className} onClick={onClick}>
-      {children}
-    </a>
-  );
-
-const Header = ({ isHome = true }) => {
+const Header = ({ activeNavId }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isEventsMenuOpen, setIsEventsMenuOpen] = useState(false);
   const { language, t, toggleLanguage } = useLanguage();
@@ -57,9 +45,8 @@ const Header = ({ isHome = true }) => {
       <div className={`container ${styles.headerContainer}`}>
         {/* Logo */}
         <div className={styles.logo}>
-          <SectionLink
-            to="home"
-            isHome={isHome}
+          <HashLink
+            to="/"
             className={styles.logoLink}
             onClick={closeMobileMenu}
           >
@@ -68,7 +55,7 @@ const Header = ({ isHome = true }) => {
               <span className={styles.logoText}>{ORG_INFO.abbreviation}</span>
               <span className={styles.logoSubtext}>{ORG_INFO.nameChinese}</span>
             </div>
-          </SectionLink>
+          </HashLink>
         </div>
 
         {/* Desktop Navigation */}
@@ -76,16 +63,12 @@ const Header = ({ isHome = true }) => {
           <ul className={styles.navList}>
             {navLinks.map((link) => {
               const navLink = (
-                <SectionLink
-                  to={link.id}
-                  isHome={isHome}
-                  offset={-80}
-                  spy={true}
-                  activeClass={styles.active}
-                  className={`${styles.navLink} ${!isHome && link.id === 'events' ? styles.active : ''}`}
+                <HashLink
+                  to={link.id === 'home' ? '/' : `/${link.id}`}
+                  className={`${styles.navLink} ${link.id === activeNavId ? styles.active : ''}`}
                 >
                   {link.label}
-                </SectionLink>
+                </HashLink>
               );
 
               if (link.id !== 'events') {
@@ -114,52 +97,46 @@ const Header = ({ isHome = true }) => {
                     <ul className={styles.dropdownList}>
                       {upcomingEvents.length > 0 && (
                         <li>
-                          <SectionLink
-                            to="upcoming-events"
-                            isHome={isHome}
-                            offset={-80}
+                          <HashLink
+                            to="/upcoming-events"
                             className={styles.dropdownLink}
                             onClick={closeEventsMenu}
                           >
                             {t.nav.upcomingEvents}
-                          </SectionLink>
+                          </HashLink>
                           <ul className={styles.dropdownList}>
                             {upcomingEvents.map((event) => (
                               <li key={event.key}>
-                                <SectionLink
-                                  to={event.id}
-                                  isHome={isHome}
-                                  offset={-80}
+                                <HashLink
+                                  to={`/${event.id}`}
                                   className={`${styles.dropdownLink} ${styles.dropdownSubLink}`}
                                   onClick={closeEventsMenu}
                                 >
                                   {event.label}
-                                </SectionLink>
+                                </HashLink>
                               </li>
                             ))}
                           </ul>
                         </li>
                       )}
                       <li>
-                        <SectionLink
-                          to="past-events"
-                          isHome={isHome}
-                          offset={-80}
+                        <HashLink
+                          to="/past-events"
                           className={styles.dropdownLink}
                           onClick={closeEventsMenu}
                         >
                           {t.nav.pastEvents}
-                        </SectionLink>
+                        </HashLink>
                         <ul className={styles.dropdownList}>
                           {pastEventPages.map((page) => (
                             <li key={page.key}>
-                              <a
-                                href={`#${page.path}`}
+                              <HashLink
+                                to={page.path}
                                 className={`${styles.dropdownLink} ${styles.dropdownSubLink}`}
                                 onClick={closeEventsMenu}
                               >
                                 {page.label}
-                              </a>
+                              </HashLink>
                             </li>
                           ))}
                         </ul>
@@ -212,65 +189,57 @@ const Header = ({ isHome = true }) => {
           <ul className={styles.mobileNavList}>
             {navLinks.map((link) => (
               <li key={link.id}>
-                <SectionLink
-                  to={link.id}
-                  isHome={isHome}
-                  offset={-70}
+                <HashLink
+                  to={link.id === 'home' ? '/' : `/${link.id}`}
                   className={styles.mobileNavLink}
                   onClick={closeMobileMenu}
                 >
                   {link.label}
-                </SectionLink>
+                </HashLink>
                 {link.id === 'events' && (
                   <ul className={styles.mobileSubList}>
                     {upcomingEvents.length > 0 && (
                       <li>
-                        <SectionLink
-                          to="upcoming-events"
-                          isHome={isHome}
-                          offset={-70}
+                        <HashLink
+                          to="/upcoming-events"
                           className={`${styles.mobileNavLink} ${styles.mobileNavSubLink}`}
                           onClick={closeMobileMenu}
                         >
                           {t.nav.upcomingEvents}
-                        </SectionLink>
+                        </HashLink>
                         <ul className={styles.mobileSubList}>
                           {upcomingEvents.map((event) => (
                             <li key={event.key}>
-                              <SectionLink
-                                to={event.id}
-                                isHome={isHome}
-                                offset={-70}
+                              <HashLink
+                                to={`/${event.id}`}
                                 className={`${styles.mobileNavLink} ${styles.mobileNavSubSubLink}`}
                                 onClick={closeMobileMenu}
                               >
                                 {event.label}
-                              </SectionLink>
+                              </HashLink>
                             </li>
                           ))}
                         </ul>
                       </li>
                     )}
                     <li>
-                      <SectionLink
-                        to="past-events"
-                        isHome={isHome}
-                        offset={-70}
+                      <HashLink
+                        to="/past-events"
                         className={`${styles.mobileNavLink} ${styles.mobileNavSubLink}`}
                         onClick={closeMobileMenu}
                       >
                         {t.nav.pastEvents}
-                      </SectionLink>
+                      </HashLink>
                       <ul className={styles.mobileSubList}>
                         {pastEventPages.map((page) => (
                           <li key={page.key}>
-                            <a
-                              href={`#${page.path}`}
+                            <HashLink
+                              to={page.path}
                               className={`${styles.mobileNavLink} ${styles.mobileNavSubSubLink}`}
                               onClick={closeMobileMenu}
                             >
                               {page.label}
-                            </a>
+                            </HashLink>
                           </li>
                         ))}
                       </ul>

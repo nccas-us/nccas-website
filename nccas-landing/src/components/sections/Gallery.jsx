@@ -47,7 +47,7 @@ const Gallery = () => {
   return (
     <Section id="gallery" background="white" size="large">
       <div className={styles.galleryHeader}>
-        <h2 className={styles.galleryTitle}>{t.gallery.title}</h2>
+        <h1 className={styles.galleryTitle}>{t.gallery.title}</h1>
         <p className={styles.galleryDescription}>{t.gallery.description}</p>
       </div>
 

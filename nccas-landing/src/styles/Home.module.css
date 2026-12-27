@@ -1,0 +1,226 @@
+.section {
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.light {
+  background: var(--color-gray-light);
+}
+
+.eyebrow {
+  margin-bottom: 0.5rem;
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.title {
+  font-size: 1.875rem;
+}
+
+.description {
+  max-width: 640px;
+  margin: 0 auto 2rem;
+  font-size: var(--font-size-lg);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.button,
+.buttonOutline {
+  display: inline-block;
+  padding: 10px 22px;
+  border: 2px solid var(--color-primary);
+  border-radius: 14px;
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-weight: 600;
+  text-align: center;
+  transition: all var(--transition-fast);
+}
+
+.buttonOutline {
+  background: transparent;
+  color: var(--color-primary);
+}
+
+.button:hover,
+.buttonOutline:hover {
+  border-color: var(--color-secondary);
+  background: var(--color-secondary);
+  color: var(--color-white);
+}
+
+/* ── Looking back ─────────────────────────────── */
+
+.featurePhoto {
+  max-width: 860px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 4px solid var(--color-accent);
+  border-radius: 28px;
+  background: #fff8e1;
+  box-shadow: var(--shadow-lg);
+}
+
+.featurePhoto img {
+  width: 100%;
+}
+
+.featurePhoto figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 1rem 1.5rem;
+  font-weight: 600;
+}
+
+.featureDate {
+  color: var(--color-primary);
+}
+
+/* ── Highlights ───────────────────────────────── */
+
+.photoGrid,
+.cardGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.photoCard {
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--color-white);
+  box-shadow: var(--shadow-md);
+  text-align: left;
+}
+
+.photoCard img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-bottom: 4px solid var(--color-accent);
+}
+
+.photoCard p {
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+/* ── About / Get involved ─────────────────────── */
+
+.aboutCard {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  border-radius: 20px;
+  background: var(--color-white);
+  box-shadow: var(--shadow-sm);
+  font-size: var(--font-size-lg);
+  line-height: 1.8;
+}
+
+.aboutCard p:last-child {
+  margin-bottom: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+  border: 1px solid #eee;
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+}
+
+.cardIcon {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+
+.card h3 {
+  font-size: var(--font-size-xl);
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  flex: 1;
+}
+
+/* ── Contact band ─────────────────────────────── */
+
+.contact {
+  padding: 4rem 0;
+  background: linear-gradient(120deg, #8f0b20 0%, var(--color-primary) 35%, var(--color-secondary) 100%);
+  color: var(--color-white);
+  text-align: center;
+}
+
+.contact .title {
+  color: var(--color-white);
+}
+
+.contactButton {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 14px;
+  background: var(--color-accent);
+  color: var(--color-secondary);
+  font-weight: 600;
+}
+
+.contactButton:hover {
+  background: var(--color-white);
+}
+
+.contactDetails {
+  margin: 1.5rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.contactDetails a {
+  color: var(--color-white);
+}
+
+.contactDetails a:hover {
+  color: var(--color-accent);
+}
+
+@media (min-width: 640px) {
+  .photoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: 2.25rem;
+  }
+
+  .cardGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding: 5rem 0;
+  }
+
+  .photoGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -77,6 +77,11 @@
   padding: 0;
 }
 
+/* Keep anchor targets clear of the sticky header */
+[id] {
+  scroll-margin-top: var(--header-height);
+}
+
 html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

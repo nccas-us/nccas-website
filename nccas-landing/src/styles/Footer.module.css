@@ -71,14 +71,17 @@
 /* Tablet and up */
 @media (min-width: 768px) {
   .footerGrid {
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: var(--spacing-lg);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 /* Desktop */
 @media (min-width: 1024px) {
   .footer {
-    padding: var(--spacing-xl) 0 var(--spacing-md);
+    padding: var(--spacing-lg) 0 var(--spacing-md);
+  }
+
+  .footerGrid {
+    grid-template-columns: 1.5fr 0.8fr 1.3fr 1.3fr;
   }
 }

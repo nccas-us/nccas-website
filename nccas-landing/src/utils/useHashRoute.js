@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 // Minimal hash router: "#/events/pickleball-2026" → "/events/pickleball-2026".
-// "#/events" on the home page means "scroll to the events section".
+// App.jsx maps each path to a page, or to an anchor on the home or events page.
 // Hashes without a leading "/" (e.g. the "#main" skip link) are not routes and are ignored.
 const readPath = () => {
   const { hash } = window.location;

@@ -12,7 +12,7 @@ const Leadership = () => {
   return (
     <Section id="leadership" background="white" size="large">
       <div className={styles.header}>
-        <h2 className={styles.title}>{l.title}</h2>
+        <h1 className={styles.title}>{l.title}</h1>
         <p className={styles.subtitle}>{l.subtitle}</p>
       </div>
 

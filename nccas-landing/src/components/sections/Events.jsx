@@ -21,7 +21,7 @@ const Events = () => {
   return (
     <Section id="events" background="light" size="large">
       <div className={styles.header}>
-        <h2 className={styles.title}>{t.events.title}</h2>
+        <h1 className={styles.title}>{t.events.title}</h1>
         <p className={styles.subtitle}>{t.events.subtitle}</p>
       </div>
 

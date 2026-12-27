@@ -10,7 +10,7 @@ const About = () => {
   return (
     <Section id="about" background="light" size="large">
       <div className={styles.aboutHeader}>
-        <h2 className={styles.aboutTitle}>{a.title}</h2>
+        <h1 className={styles.aboutTitle}>{a.title}</h1>
         <p className={styles.aboutDescription}>{a.description}</p>
         <p className={styles.einLine}>{a.einLabel}: {ORG_INFO.ein}</p>
       </div>

@@ -32,6 +32,11 @@ export const PICKLEBALL_2026_PATH = '/events/pickleball-2026';
 export const SPRING_CARNIVAL_2026_PATH = '/events/spring-carnival-2026';
 export const NEW_YEAR_GALA_2026_PATH = '/events/new-year-gala-2026';
 
+// Start and end times drive the hero countdown (Eastern time)
+export const NEW_YEAR_GALA_2027 = {
+  start: '2027-01-17T14:30:00-05:00',
+  end: '2027-01-17T17:30:00-05:00',
+};
 export const NEW_YEAR_GALA_2027_TICKETS_URL = 'https://nccas2027.eventbrite.com';
 
 // Events ▸ Upcoming Events submenu — `id` is the event card's element id in Events.jsx,
@@ -46,6 +51,10 @@ export const PAST_EVENT_PAGES = [
   { key: 'springCarnival2026', path: SPRING_CARNIVAL_2026_PATH },
   { key: 'newYearGala2026', path: NEW_YEAR_GALA_2026_PATH },
 ];
+
+// Email link with a pre-filled subject
+export const mailtoLink = (subject) =>
+  `mailto:${ORG_INFO.email}?subject=${encodeURIComponent(subject)}`;
 
 export const SOCIAL_LINKS = {
   facebook: '#',

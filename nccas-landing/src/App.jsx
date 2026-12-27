@@ -1,56 +1,72 @@
 import { useEffect } from 'react';
-import { scroller } from 'react-scroll';
-import { LanguageProvider } from './i18n/LanguageContext';
+import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import { useHashRoute } from './utils/useHashRoute';
-import { NEW_YEAR_GALA_2026_PATH, PICKLEBALL_2026_PATH, SPRING_CARNIVAL_2026_PATH } from './utils/constants';
+import { useRecapPage } from './utils/useRecapPage';
+import { scrollToId } from './utils/scroll';
+import {
+  NEW_YEAR_GALA_2026_PATH,
+  PICKLEBALL_2026_PATH,
+  SPRING_CARNIVAL_2026_PATH,
+  UPCOMING_EVENTS,
+} from './utils/constants';
 import Layout from './components/layout/Layout';
-import Hero from './components/sections/Hero';
 import About from './components/sections/About';
 import Leadership from './components/sections/Leadership';
 import Events from './components/sections/Events';
 import Gallery from './components/sections/Gallery';
-import ContactForm from './components/sections/ContactForm';
+import Home from './pages/Home';
 import PickleballRecap from './pages/PickleballRecap';
 import SpringCarnivalRecap from './pages/SpringCarnivalRecap';
 import NewYearGala2026Recap from './pages/NewYearGala2026Recap';
 
-const PAGES = {
+// Pages showing one full section; the key is also its nav id
+const SECTION_PAGES = {
+  about: About,
+  leadership: Leadership,
+  events: Events,
+  gallery: Gallery,
+};
+
+const RECAP_PAGES = {
   [PICKLEBALL_2026_PATH]: PickleballRecap,
   [SPRING_CARNIVAL_2026_PATH]: SpringCarnivalRecap,
   [NEW_YEAR_GALA_2026_PATH]: NewYearGala2026Recap,
 };
 
-// Home page; `section` comes from "#/<section-id>" links used when navigating back from a sub-page
-const Home = ({ section }) => {
-  useEffect(() => {
-    if (section && document.getElementById(section)) {
-      scroller.scrollTo(section, { duration: 0, offset: -80 });
-    } else {
-      window.scrollTo(0, 0);
-    }
-  }, [section]);
+// Anchors inside the events page, e.g. "#/past-events"
+const EVENT_ANCHORS = ['upcoming-events', 'past-events', ...UPCOMING_EVENTS.map((event) => event.id)];
 
-  return (
-    <>
-      <Hero />
-      <About />
-      <Leadership />
-      <Events />
-      <Gallery />
-      <ContactForm />
-    </>
-  );
+const SectionPage = ({ id }) => {
+  const { t } = useLanguage();
+  const Content = SECTION_PAGES[id];
+
+  useRecapPage(`${t.nav[id]} — NCCAS`);
+
+  return <Content />;
+};
+
+// Any other path is the home page; "#/sponsors" and "#/contact" are anchors on it
+const getPage = (path) => {
+  const id = path.slice(1);
+  const Recap = RECAP_PAGES[path];
+
+  if (Recap) return { navId: 'events', page: <Recap /> };
+  if (EVENT_ANCHORS.includes(id)) return { navId: 'events', page: <SectionPage key="events" id="events" /> };
+  if (Object.hasOwn(SECTION_PAGES, id)) return { navId: id, page: <SectionPage key={id} id={id} /> };
+  return { navId: 'home', page: <Home /> };
 };
 
 function App() {
   const path = useHashRoute();
-  const Page = PAGES[path];
+  const { navId, page } = getPage(path);
+
+  useEffect(() => {
+    scrollToId(path.slice(1));
+  }, [path]);
 
   return (
     <LanguageProvider>
-      <Layout isHome={!Page}>
-        {Page ? <Page /> : <Home section={path.slice(1)} />}
-      </Layout>
+      <Layout activeNavId={navId}>{page}</Layout>
     </LanguageProvider>
   );
 }
