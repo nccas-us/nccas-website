@@ -19,6 +19,15 @@ import carnival6 from '../images/gallery/spring-carnival-2026-6.webp';
 import carnival7 from '../images/gallery/spring-carnival-2026-7.webp';
 import carnival8 from '../images/gallery/spring-carnival-2026-8.webp';
 import carnival9 from '../images/gallery/spring-carnival-2026-9.webp';
+import gala1 from '../images/gallery/new-year-gala-2026-1.webp';
+import gala2 from '../images/gallery/new-year-gala-2026-2.webp';
+import gala3 from '../images/gallery/new-year-gala-2026-3.webp';
+import gala4 from '../images/gallery/new-year-gala-2026-4.webp';
+import gala5 from '../images/gallery/new-year-gala-2026-5.webp';
+import gala6 from '../images/gallery/new-year-gala-2026-6.webp';
+import gala7 from '../images/gallery/new-year-gala-2026-7.webp';
+import gala8 from '../images/gallery/new-year-gala-2026-8.webp';
+import gala9 from '../images/gallery/new-year-gala-2026-9.webp';
 
 export const galleryEvents = [
   {
@@ -187,6 +196,91 @@ export const galleryEvents = [
         caption: {
           en: 'Tug-of-war',
           zh: '拔河比赛'
+        }
+      }
+    ]
+  },
+  {
+    id: 'new-year-gala-2026',
+    title: {
+      en: '2026 Year of the Horse Chinese New Year Gala',
+      zh: '2026马年春节晚会'
+    },
+    date: {
+      en: 'February 6, 2026',
+      zh: '2026年2月6日'
+    },
+    images: [
+      {
+        id: 1,
+        src: gala1,
+        caption: {
+          en: 'Cast and crew group photo after the show (photo: Guangyong Mao)',
+          zh: '演出结束时部分演职人员合影（毛光勇 摄）'
+        }
+      },
+      {
+        id: 2,
+        src: gala2,
+        caption: {
+          en: 'Dragon dance (photo: Jian Zheng)',
+          zh: '中国龙舞（郑剑 摄）'
+        }
+      },
+      {
+        id: 3,
+        src: gala3,
+        caption: {
+          en: 'Second-generation youth dancers (photo: Guangyong Mao)',
+          zh: '华二代舞者飒爽亮相（毛光勇 摄）'
+        }
+      },
+      {
+        id: 4,
+        src: gala4,
+        caption: {
+          en: 'Yangge dance in the opening number "Kai Men Hong" (photo: Shugong Wang)',
+          zh: '开场舞《开门红》中的秧歌（王书功 摄）'
+        }
+      },
+      {
+        id: 5,
+        src: gala5,
+        caption: {
+          en: 'Dance: "Xiang Wang Xing" (photo: Shugong Wang)',
+          zh: '舞蹈《象王行》（王书功 摄）'
+        }
+      },
+      {
+        id: 6,
+        src: gala6,
+        caption: {
+          en: 'Dance: "Zhi Ci Qing Lü" (photo: Wenjin Yu)',
+          zh: '舞蹈《只此青绿》（余文金 摄）'
+        }
+      },
+      {
+        id: 7,
+        src: gala7,
+        caption: {
+          en: 'UNC Flying Silk (photo: Wenjin Yu)',
+          zh: 'UNC Flying Silk 的表演（余文金 摄）'
+        }
+      },
+      {
+        id: 8,
+        src: gala8,
+        caption: {
+          en: 'Southwest association song and dance (photo: Jian Zheng)',
+          zh: '西南同乡会歌舞（郑剑 摄）'
+        }
+      },
+      {
+        id: 9,
+        src: gala9,
+        caption: {
+          en: 'The audience waving glow sticks (photo: Wenjin Yu)',
+          zh: '观众挥舞荧光棒（余文金 摄）'
         }
       }
     ]

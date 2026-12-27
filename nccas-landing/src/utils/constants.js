@@ -30,6 +30,7 @@ export const NAV_LINKS = [
 // Hash-routed pages (see src/utils/useHashRoute.js)
 export const PICKLEBALL_2026_PATH = '/events/pickleball-2026';
 export const SPRING_CARNIVAL_2026_PATH = '/events/spring-carnival-2026';
+export const NEW_YEAR_GALA_2026_PATH = '/events/new-year-gala-2026';
 
 export const NEW_YEAR_GALA_2027_TICKETS_URL = 'https://nccas2027.eventbrite.com';
 
@@ -43,6 +44,7 @@ export const UPCOMING_EVENTS = [
 export const PAST_EVENT_PAGES = [
   { key: 'pickleball2026', path: PICKLEBALL_2026_PATH },
   { key: 'springCarnival2026', path: SPRING_CARNIVAL_2026_PATH },
+  { key: 'newYearGala2026', path: NEW_YEAR_GALA_2026_PATH },
 ];
 
 export const SOCIAL_LINKS = {

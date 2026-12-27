@@ -15,6 +15,7 @@ const en = {
     pastEventPages: {
       pickleball2026: '2026 Pickleball Tournament',
       springCarnival2026: '2026 Spring Carnival',
+      newYearGala2026: '2026 Chinese New Year Gala',
     },
   },
   hero: {
@@ -149,6 +150,21 @@ const en = {
       articleUrl: 'https://mp.weixin.qq.com/s/Vq8y995RmaQPJ6fL4G10Wg',
     },
     recapButton: 'View Full Recap →',
+    newYearGala2026: {
+      badge: '🐎 Chinese New Year Gala 2026',
+      eventTitle: '2026 Year of the Horse Chinese New Year Gala',
+      date: 'Friday, February 6, 2026',
+      location: 'India association theater, North Carolina',
+      photoAlt: 'Cast and crew on stage after the 2026 Chinese New Year Gala (photo: Guangyong Mao)',
+      description: 'The first NCCAS "Village Gala": a New Year show made by and for the community, held jointly with the NC Asian American Alliance (NCAAA). Nearly 300 performers took part, many on stage for the first time.',
+      highlightsTitle: '🏮 Event Highlights',
+      highlights: [
+        'Opening dance "Kai Men Hong", with dancers from age 4 to over 70',
+        'Regional songs and dances from hometown associations',
+        'Guest dance troupes, folk musicians and award-winning singers',
+        'Sing-alongs and glow sticks that made the audience part of the show',
+      ],
+    },
     pickleball: {
       badge: '🏓 Pickleball Tournament 2026',
       eventTitle: '2026 NC Chinese Pickleball Friendship Tournament',
@@ -403,6 +419,90 @@ const en = {
     ],
     closing: 'From the stage to the food stalls, from the tug-of-war field to the logistics tent, the Spring Carnival was more than food and fun — it showed the strength of the Triangle Chinese community. For people far from home, it offered a lively, warm place to feel at home in North Carolina.',
     motto: 'See you at the next carnival!',
+  },
+  newYearGala2026Recap: {
+    pageTitle: '2026 Chinese New Year Gala Recap — NCCAS',
+    backToEvents: '← Back to Events',
+    badge: '🐎 Event Recap',
+    title: 'A Gala of Our Own: Looking Back at the First NCCAS "Village Gala"',
+    subtitle: '2026 Year of the Horse Chinese New Year Gala',
+    date: 'February 6, 2026',
+    location: 'India association theater, North Carolina',
+    hosts: 'Jointly held by NCCAS & the NC Asian American Alliance (NCAAA)',
+    stats: [
+      { value: '~300', label: 'Performers' },
+      { value: '4\u201170+', label: 'Ages in the opening dance' },
+      { value: '3+', label: 'Months from planning to show' },
+      { value: '1st', label: 'NCCAS New Year gala' },
+    ],
+    intro: 'When NCCAS President Bing Li asked Hui Hu to direct the gala, there were less than four months to go and little in the way of space, funds or staff. The team chose not to repeat the usual format. They wanted a gala that belonged to the community, where people far from home could gather, feel the holiday and share it with friends and family.',
+    challengesTitle: '💪 Against the Odds',
+    challenges: [
+      {
+        title: 'A stage not built for big shows',
+        text: 'The theater had basic equipment, and sound and lighting were still not ready at either rehearsal. On the day, the stage crew handled one surprise after another so the audience saw only the show.',
+      },
+      {
+        title: 'A gala in three months',
+        text: 'Hometown associations quickly brought together performers, and many groups reworked their acts after feedback, some starting over. Lin Cheng stepped in to produce many of the backdrop videos.',
+      },
+      {
+        title: 'Snow changes the date',
+        text: 'Snow forced a new date, and some performers had to drop out. UNC Flying Silk split its team in two to cover a clashing show, and Joyce Li reworked a group dance into a solo when her teammates were away.',
+      },
+    ],
+    stageTitle: '🎭 On Stage',
+    stage: [
+      {
+        title: 'A blazing start: "Kai Men Hong"',
+        text: 'Artistic director Wei Yu created the opening dance, which went from first rehearsal to stage in under a month. Dancers aged 4 to over 70 performed together, joined by the Cary Yangge Team.',
+      },
+      {
+        title: 'Dance with polish',
+        text: 'Standouts included "Xiang Wang Xing", "Zhi Ci Qing Lü" with lead dancer Wei Yu, and "Xi Wen Shuo" by the newly formed Aurora (极光) dance troupe.',
+      },
+      {
+        title: 'Hometown flavors',
+        text: 'Several hometown associations performed for the first time, among them the Southwest and Hunan groups, with regional songs and dances and fresh ideas of their own.',
+      },
+      {
+        title: 'Music and guest artists',
+        text: 'The program also featured a folk ensemble, an erhu and yangqin duet, ballet students, a poetry recital, the debut of the NCCAS choir, and singers who had won prizes in Carolinas singing contests.',
+      },
+    ],
+    stageNote: 'Hosts Hongyan Liu, Zhao Xie, Jingyi Fu and Annie Meng kept the show moving, with a script by Xiaohua Zhao.',
+    villageTitle: '🎉 What Made It a "Village Gala"',
+    village: [
+      {
+        title: 'Everyone takes part',
+        text: 'Most performers had no formal training. Every hometown association act included plenty of men, and in some acts couples or parents and children shared the stage.',
+      },
+      {
+        title: 'The audience joins in',
+        text: 'Audience participation was planned from the start. The hall sang familiar songs together and waved glow sticks, so the audience became part of the show.',
+      },
+    ],
+    quotesTitle: '💬 From the Director',
+    quotes: [
+      {
+        text: 'The stage need not be fancy; with our community there, it is the finest hall.',
+        author: 'Hui Hu, gala director (translated from Chinese)',
+      },
+    ],
+    photosTitle: '📸 Photos',
+    thanksTitle: '🙌 Thank You',
+    thanksIntro: 'The gala was a team effort. Special thanks to:',
+    thanks: [
+      'Bing Li and the NCCAS organizing committee',
+      'Artistic director Wei Yu and Annie Meng of the directing team',
+      'The stage and backstage crews, including Dacao Zhou, Jusheng Feng, Zhengyu Xue and Shanshan Li',
+      'All the hosts, volunteers and performers',
+      'Li\'an Xie, Xiaohua Zhao, Li Li and the photographers of the NC Chinese photography association, who recorded the event',
+    ],
+    closing: 'The first Village Gala showed how much talent and warmth there is in the Triangle Chinese community, and it set the stage for the galas to come.',
+    motto: 'See you at the next Village Gala!',
+    fullArticle: 'Read the director\'s full article (WeChat, in Chinese)',
+    articleUrl: 'https://mp.weixin.qq.com/s/SHm9ceekc5RFXuLsa50Lrg',
   },
   gallery: {
     title: 'Event Gallery',

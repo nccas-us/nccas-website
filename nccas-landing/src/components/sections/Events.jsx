@@ -3,17 +3,20 @@ import Section from '../ui/Section';
 import styles from '../../styles/Events.module.css';
 import pickleballFlyer from '../../assets/images/pickleball-2026-flyer.webp';
 import {
+  NEW_YEAR_GALA_2026_PATH,
   NEW_YEAR_GALA_2027_TICKETS_URL,
   PICKLEBALL_2026_PATH,
   SPRING_CARNIVAL_2026_PATH,
 } from '../../utils/constants';
 import newYearGalaFlyer from '../../assets/images/new-year-gala-2027-flyer.webp';
+import newYearGala2026Photo from '../../assets/images/gallery/new-year-gala-2026-1.webp';
 import carnival2026Flyer from '../../assets/images/spring-carnival-2026-flyer.webp';
 
 const Events = () => {
   const { t } = useLanguage();
   const pb = t.events.pickleball;
   const gala = t.events.newYearGala;
+  const gala2026 = t.events.newYearGala2026;
 
   return (
     <Section id="events" background="light" size="large">
@@ -241,6 +244,54 @@ const Events = () => {
                 ))}
               </ul>
               <a href={`#${SPRING_CARNIVAL_2026_PATH}`} className={styles.recapButton}>
+                {t.events.recapButton}
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article className={styles.eventCard}>
+          <div className={styles.flyerWrapper}>
+            <img
+              src={newYearGala2026Photo}
+              alt={gala2026.photoAlt}
+              className={styles.flyer}
+              loading="lazy"
+              width={1024}
+              height={596}
+            />
+          </div>
+
+          <div className={styles.details}>
+            <div className={styles.badge}>{gala2026.badge}</div>
+            <p className={styles.eventSubtitle}>{gala2026.eventTitle}</p>
+
+            <ul className={styles.metaList}>
+              <li className={styles.metaItem}>
+                <span className={styles.metaIcon}>📅</span>
+                <span><strong>{gala2026.date}</strong></span>
+              </li>
+              <li className={styles.metaItem}>
+                <span className={styles.metaIcon}>📍</span>
+                <span><strong>{gala2026.location}</strong></span>
+              </li>
+            </ul>
+
+            <div className={styles.description}>
+              <p>{gala2026.description}</p>
+            </div>
+
+            <div className={styles.highlights}>
+              <h4 className={styles.highlightsTitle}>{gala2026.highlightsTitle}</h4>
+              <ul className={styles.highlightsList}>
+                {gala2026.highlights.map((item, i) => (
+                  <li key={i} className={styles.highlightItem}>
+                    <span className={styles.checkmark}>✦</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <a href={`#${NEW_YEAR_GALA_2026_PATH}`} className={styles.recapButton}>
                 {t.events.recapButton}
               </a>
             </div>
