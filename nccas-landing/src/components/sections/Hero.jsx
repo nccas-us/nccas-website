@@ -1,6 +1,6 @@
 import { Link } from 'react-scroll';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { PICKLEBALL_2026_PATH } from '../../utils/constants';
+import { NEW_YEAR_GALA_2027_TICKETS_URL } from '../../utils/constants';
 import styles from '../../styles/Hero.module.css';
 
 const Hero = () => {
@@ -19,7 +19,12 @@ const Hero = () => {
           <p className={styles.heroTagline}>
             {t.hero.tagline}
           </p>
-          <a href={`#${PICKLEBALL_2026_PATH}`} className={styles.eventBanner}>
+          <a
+            href={NEW_YEAR_GALA_2027_TICKETS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.eventBanner}
+          >
             <span className={styles.eventBannerLabel}>{t.hero.eventBannerLabel}</span>
             <span className={styles.eventBannerTitle}>{t.hero.eventTitle}</span>
             <span className={styles.eventBannerInfo}>📅 {t.hero.eventDate} · 📍 {t.hero.eventLocation}</span>

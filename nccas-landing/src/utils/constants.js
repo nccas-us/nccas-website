@@ -31,6 +31,8 @@ export const NAV_LINKS = [
 export const PICKLEBALL_2026_PATH = '/events/pickleball-2026';
 export const SPRING_CARNIVAL_2026_PATH = '/events/spring-carnival-2026';
 
+export const NEW_YEAR_GALA_2027_TICKETS_URL = 'https://nccas2027.eventbrite.com';
+
 // Events ▸ Past Events submenu — labels live in i18n under nav.pastEventPages[key]
 export const PAST_EVENT_PAGES = [
   { key: 'pickleball2026', path: PICKLEBALL_2026_PATH },

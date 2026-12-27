@@ -2,12 +2,18 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import Section from '../ui/Section';
 import styles from '../../styles/Events.module.css';
 import pickleballFlyer from '../../assets/images/pickleball-2026-flyer.webp';
-import { PICKLEBALL_2026_PATH, SPRING_CARNIVAL_2026_PATH } from '../../utils/constants';
+import {
+  NEW_YEAR_GALA_2027_TICKETS_URL,
+  PICKLEBALL_2026_PATH,
+  SPRING_CARNIVAL_2026_PATH,
+} from '../../utils/constants';
+import newYearGalaFlyer from '../../assets/images/new-year-gala-2027-flyer.webp';
 import carnival2026Flyer from '../../assets/images/spring-carnival-2026-flyer.webp';
 
 const Events = () => {
   const { t } = useLanguage();
   const pb = t.events.pickleball;
+  const gala = t.events.newYearGala;
 
   return (
     <Section id="events" background="light" size="large">
@@ -19,7 +25,74 @@ const Events = () => {
       {/* Upcoming Events */}
       <div className={styles.sectionGroup}>
         <h3 className={styles.sectionTitle}>{t.events.upcomingTitle}</h3>
-        <p className={styles.stayTuned}>{t.events.stayTuned}</p>
+
+        <article className={styles.eventCard}>
+          <div className={styles.flyerWrapper}>
+            <img
+              src={newYearGalaFlyer}
+              alt={gala.flyerAlt}
+              className={styles.flyer}
+              loading="lazy"
+              width={683}
+              height={1024}
+            />
+          </div>
+
+          <div className={styles.details}>
+            <div className={styles.badge}>{gala.badge}</div>
+            <p className={styles.eventSubtitle}>{gala.eventTitle}</p>
+
+            <ul className={styles.metaList}>
+              <li className={styles.metaItem}>
+                <span className={styles.metaIcon}>📅</span>
+                <span><strong>{gala.date}</strong> · {gala.time}</span>
+              </li>
+              <li className={styles.metaItem}>
+                <span className={styles.metaIcon}>📍</span>
+                <span><strong>{gala.location}</strong></span>
+              </li>
+              <li className={styles.metaItem}>
+                <span className={styles.metaIcon}>🎫</span>
+                <span><strong>{gala.prices}</strong> {gala.feesNote}</span>
+              </li>
+            </ul>
+
+            <div className={styles.description}>
+              <p>{gala.description}</p>
+            </div>
+
+            <div className={styles.highlights}>
+              <h4 className={styles.highlightsTitle}>{gala.highlightsTitle}</h4>
+              <ul className={styles.highlightsList}>
+                {gala.highlights.map((item, i) => (
+                  <li key={i} className={styles.highlightItem}>
+                    <span className={styles.checkmark}>✦</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={NEW_YEAR_GALA_2027_TICKETS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.recapButton}
+              >
+                {gala.ticketsButton}
+              </a>
+            </div>
+
+            <div className={styles.documents}>
+              <a
+                href={gala.articleUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.documentLink}
+              >
+                📰 {gala.articleLabel}
+              </a>
+            </div>
+          </div>
+        </article>
       </div>
 
       {/* Past Events */}
