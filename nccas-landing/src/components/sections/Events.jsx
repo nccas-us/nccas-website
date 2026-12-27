@@ -23,10 +23,10 @@ const Events = () => {
       </div>
 
       {/* Upcoming Events */}
-      <div className={styles.sectionGroup}>
+      <div className={styles.sectionGroup} id="upcoming-events">
         <h3 className={styles.sectionTitle}>{t.events.upcomingTitle}</h3>
 
-        <article className={styles.eventCard}>
+        <article className={styles.eventCard} id="new-year-gala-2027">
           <div className={styles.flyerWrapper}>
             <img
               src={newYearGalaFlyer}

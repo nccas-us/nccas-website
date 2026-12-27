@@ -33,6 +33,12 @@ export const SPRING_CARNIVAL_2026_PATH = '/events/spring-carnival-2026';
 
 export const NEW_YEAR_GALA_2027_TICKETS_URL = 'https://nccas2027.eventbrite.com';
 
+// Events ▸ Upcoming Events submenu — `id` is the event card's element id in Events.jsx,
+// labels live in i18n under nav.upcomingEventItems[key]. The group is hidden when empty.
+export const UPCOMING_EVENTS = [
+  { key: 'newYearGala2027', id: 'new-year-gala-2027' },
+];
+
 // Events ▸ Past Events submenu — labels live in i18n under nav.pastEventPages[key]
 export const PAST_EVENT_PAGES = [
   { key: 'pickleball2026', path: PICKLEBALL_2026_PATH },

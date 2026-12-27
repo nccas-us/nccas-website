@@ -6,6 +6,10 @@ const zh = {
     events: '活动',
     gallery: '相册',
     contact: '联系我们',
+    upcomingEvents: '即将举办的活动',
+    upcomingEventItems: {
+      newYearGala2027: '2027春节晚会',
+    },
     pastEvents: '往期活动',
     eventsSubmenu: '展开活动子菜单',
     pastEventPages: {

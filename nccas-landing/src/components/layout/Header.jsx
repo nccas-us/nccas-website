@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-scroll';
-import { ORG_INFO, PAST_EVENT_PAGES } from '../../utils/constants';
+import { ORG_INFO, PAST_EVENT_PAGES, UPCOMING_EVENTS } from '../../utils/constants';
 import { useLanguage } from '../../i18n/LanguageContext';
 import styles from '../../styles/Header.module.css';
 import nccasLogo from '../../assets/images/nccas-logo.webp';
@@ -25,6 +25,7 @@ const Header = ({ isHome = true }) => {
   const { language, t, toggleLanguage } = useLanguage();
 
   const navLinks = NAV_IDS.map(id => ({ id, label: t.nav[id] }));
+  const upcomingEvents = UPCOMING_EVENTS.map(event => ({ ...event, label: t.nav.upcomingEventItems[event.key] }));
   const pastEventPages = PAST_EVENT_PAGES.map(page => ({ ...page, label: t.nav.pastEventPages[page.key] }));
 
   const toggleMobileMenu = () => {
@@ -111,6 +112,34 @@ const Header = ({ isHome = true }) => {
                   </button>
                   <div className={styles.dropdownMenu} id="events-submenu">
                     <ul className={styles.dropdownList}>
+                      {upcomingEvents.length > 0 && (
+                        <li>
+                          <SectionLink
+                            to="upcoming-events"
+                            isHome={isHome}
+                            offset={-80}
+                            className={styles.dropdownLink}
+                            onClick={closeEventsMenu}
+                          >
+                            {t.nav.upcomingEvents}
+                          </SectionLink>
+                          <ul className={styles.dropdownList}>
+                            {upcomingEvents.map((event) => (
+                              <li key={event.key}>
+                                <SectionLink
+                                  to={event.id}
+                                  isHome={isHome}
+                                  offset={-80}
+                                  className={`${styles.dropdownLink} ${styles.dropdownSubLink}`}
+                                  onClick={closeEventsMenu}
+                                >
+                                  {event.label}
+                                </SectionLink>
+                              </li>
+                            ))}
+                          </ul>
+                        </li>
+                      )}
                       <li>
                         <SectionLink
                           to="past-events"
@@ -194,6 +223,34 @@ const Header = ({ isHome = true }) => {
                 </SectionLink>
                 {link.id === 'events' && (
                   <ul className={styles.mobileSubList}>
+                    {upcomingEvents.length > 0 && (
+                      <li>
+                        <SectionLink
+                          to="upcoming-events"
+                          isHome={isHome}
+                          offset={-70}
+                          className={`${styles.mobileNavLink} ${styles.mobileNavSubLink}`}
+                          onClick={closeMobileMenu}
+                        >
+                          {t.nav.upcomingEvents}
+                        </SectionLink>
+                        <ul className={styles.mobileSubList}>
+                          {upcomingEvents.map((event) => (
+                            <li key={event.key}>
+                              <SectionLink
+                                to={event.id}
+                                isHome={isHome}
+                                offset={-70}
+                                className={`${styles.mobileNavLink} ${styles.mobileNavSubSubLink}`}
+                                onClick={closeMobileMenu}
+                              >
+                                {event.label}
+                              </SectionLink>
+                            </li>
+                          ))}
+                        </ul>
+                      </li>
+                    )}
                     <li>
                       <SectionLink
                         to="past-events"

@@ -6,6 +6,10 @@ const en = {
     events: 'Events',
     gallery: 'Gallery',
     contact: 'Contact',
+    upcomingEvents: 'Upcoming Events',
+    upcomingEventItems: {
+      newYearGala2027: '2027 Chinese New Year Gala',
+    },
     pastEvents: 'Past Events',
     eventsSubmenu: 'Show Events submenu',
     pastEventPages: {
