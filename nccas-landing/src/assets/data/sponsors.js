@@ -22,7 +22,7 @@ export const sponsorLevels = [
     icon: '🥉',
     sponsors: [
       { name: { en: 'YCL CPA', zh: 'YCL 会计事务所' } },
-      { name: { en: 'K&S Restaurant Supply', zh: '合力建筑' } },
+      { name: { en: 'K&S Restaurant Supply', zh: '北卡合力商业建筑公司' } },
       { name: { en: 'Good Harvest', zh: '大丰收' }, logo: goodHarvestLogo },
       { name: { en: 'Taste of Asia', zh: 'Taste of Asia' } },
     ],
