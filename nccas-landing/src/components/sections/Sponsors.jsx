@@ -5,11 +5,10 @@ import styles from '../../styles/Sponsors.module.css';
 
 const Sponsor = ({ sponsor, language }) => {
   const name = sponsor.name[language];
-  const content = (
-    <>
-      {sponsor.logo && <img src={sponsor.logo} alt="" className={styles.logo} loading="lazy" />}
-      <span>{name}</span>
-    </>
+  const content = sponsor.logo ? (
+    <img src={sponsor.logo} alt={name} className={styles.logo} loading="lazy" />
+  ) : (
+    <span>{name}</span>
   );
 
   return sponsor.url ? (
