@@ -558,7 +558,7 @@ const zh = {
     },
   },
   sponsors: {
-    title: '我们的赞助商',
+    title: '2027春节联欢会赞助商',
     description: '衷心感谢各位赞助商的支持，让我们的社区更加紧密。',
     levels: {
       diamond: '钻石赞助',

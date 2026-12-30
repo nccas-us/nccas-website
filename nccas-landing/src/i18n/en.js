@@ -558,7 +558,7 @@ const en = {
     },
   },
   sponsors: {
-    title: 'Our Sponsors',
+    title: '2027 Chinese New Year Gala Sponsors',
     description: 'Heartfelt thanks to the sponsors who help bring our community together.',
     levels: {
       diamond: 'Diamond Sponsors',
