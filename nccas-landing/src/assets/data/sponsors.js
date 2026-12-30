@@ -1,5 +1,6 @@
 import goodHarvestLogo from '../images/sponsors/good-harvest.webp';
 import ncaaaLogo from '../images/sponsors/ncaaa.webp';
+import tasteOfAsiaLogo from '../images/sponsors/taste-of-asia.webp';
 import yanZhangLogo from '../images/sponsors/yan-zhang-cpa.webp';
 
 // Sponsors by level, highest first. Levels with no sponsors are hidden on the site.
@@ -24,7 +25,7 @@ export const sponsorLevels = [
       { name: { en: 'YCL CPA', zh: 'YCL 会计事务所' } },
       { name: { en: 'K&S Restaurant Supply', zh: '北卡合力商业建筑公司' } },
       { name: { en: 'Good Harvest', zh: '大丰收' }, logo: goodHarvestLogo },
-      { name: { en: 'Taste of Asia', zh: 'Taste of Asia' } },
+      { name: { en: 'Taste of Asia', zh: 'Taste of Asia' }, logo: tasteOfAsiaLogo },
     ],
   },
 ];
