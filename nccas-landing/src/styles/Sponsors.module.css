@@ -61,7 +61,8 @@
 }
 
 .logo {
-  max-height: 80px;
+  max-width: 100%;
+  max-height: 120px;
   object-fit: contain;
 }
 
