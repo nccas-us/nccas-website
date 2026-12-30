@@ -45,6 +45,8 @@ const Home = () => {
     <>
       <Hero />
 
+      <Sponsors />
+
       {/* Looking back */}
       <section className={styles.section}>
         <div className="container">
@@ -63,8 +65,6 @@ const Home = () => {
           </div>
         </div>
       </section>
-
-      <Sponsors />
 
       {/* Highlights */}
       <section className={styles.section}>
