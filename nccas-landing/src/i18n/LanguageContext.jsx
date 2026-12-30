@@ -1,10 +1,9 @@
-import { createContext, useContext, useState } from 'react';
+import { useState } from 'react';
 import en from './en';
 import zh from './zh';
+import { LanguageContext } from './useLanguage';
 
 const translations = { en, zh };
-
-const LanguageContext = createContext();
 
 export const LanguageProvider = ({ children }) => {
   const [language, setLanguage] = useState(() => {
@@ -22,7 +21,9 @@ export const LanguageProvider = ({ children }) => {
     setLanguage(next);
     try {
       localStorage.setItem('nccas-lang', next);
-    } catch {}
+    } catch {
+      // Storage is blocked: the choice just isn't remembered
+    }
   };
 
   return (
@@ -31,5 +32,3 @@ export const LanguageProvider = ({ children }) => {
     </LanguageContext.Provider>
   );
 };
-
-export const useLanguage = () => useContext(LanguageContext);

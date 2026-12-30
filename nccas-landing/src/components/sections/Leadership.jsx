@@ -1,4 +1,4 @@
-import { useLanguage } from '../../i18n/LanguageContext';
+import { useLanguage } from '../../i18n/useLanguage';
 import Section from '../ui/Section';
 import styles from '../../styles/Leadership.module.css';
 import boardPhoto from '../../assets/images/board-2026.webp';

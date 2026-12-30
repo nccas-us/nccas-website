@@ -1,4 +1,4 @@
-import { useLanguage } from '../../i18n/LanguageContext';
+import { useLanguage } from '../../i18n/useLanguage';
 import { mailtoLink } from '../../utils/constants';
 import { sponsorLevels } from '../../assets/data/sponsors';
 import styles from '../../styles/Sponsors.module.css';

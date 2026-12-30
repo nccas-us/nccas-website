@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
+import { LanguageProvider } from './i18n/LanguageContext';
+import { useLanguage } from './i18n/useLanguage';
 import { useHashRoute } from './utils/useHashRoute';
 import { useRecapPage } from './utils/useRecapPage';
 import { scrollToId } from './utils/scroll';

@@ -1,4 +1,4 @@
-import { useLanguage } from '../../i18n/LanguageContext';
+import { useLanguage } from '../../i18n/useLanguage';
 import Section from '../ui/Section';
 import styles from '../../styles/Events.module.css';
 import pickleballFlyer from '../../assets/images/pickleball-2026-flyer.webp';

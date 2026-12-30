@@ -1,4 +1,4 @@
-import { useLanguage } from '../../i18n/LanguageContext';
+import { useLanguage } from '../../i18n/useLanguage';
 import { ORG_INFO } from '../../utils/constants';
 import HashLink from '../ui/HashLink';
 import styles from '../../styles/Footer.module.css';

@@ -1,5 +1,5 @@
 // Building blocks shared by the event recap pages (see PickleballRecap.jsx, SpringCarnivalRecap.jsx)
-import { useLanguage } from '../i18n/LanguageContext';
+import { useLanguage } from '../i18n/useLanguage';
 import Section from '../components/ui/Section';
 import { getGalleryEvent } from '../assets/data/galleryImages';
 import styles from '../styles/EventRecap.module.css';

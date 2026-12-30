@@ -1,4 +1,4 @@
-import { useLanguage } from '../i18n/LanguageContext';
+import { useLanguage } from '../i18n/useLanguage';
 import Section from '../components/ui/Section';
 import { useRecapPage } from '../utils/useRecapPage';
 import { RecapHero, RecapStats, RecapStories, RecapQuotes, RecapPhotos } from './RecapParts';

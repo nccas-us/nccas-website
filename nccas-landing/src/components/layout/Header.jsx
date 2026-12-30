@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ORG_INFO, PAST_EVENT_PAGES, UPCOMING_EVENTS } from '../../utils/constants';
-import { useLanguage } from '../../i18n/LanguageContext';
+import { useLanguage } from '../../i18n/useLanguage';
 import HashLink from '../ui/HashLink';
 import styles from '../../styles/Header.module.css';
 import nccasLogo from '../../assets/images/nccas-logo.webp';

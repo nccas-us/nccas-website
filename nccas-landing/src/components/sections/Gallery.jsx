@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useLanguage } from '../../i18n/LanguageContext';
+import { useLanguage } from '../../i18n/useLanguage';
 import Section from '../ui/Section';
 import Modal from '../ui/Modal';
 import { galleryEvents } from '../../assets/data/galleryImages';

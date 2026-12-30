@@ -1,4 +1,4 @@
-import { useLanguage } from '../../i18n/LanguageContext';
+import { useLanguage } from '../../i18n/useLanguage';
 import {
   mailtoLink,
   NEW_YEAR_GALA_2026_PATH,
